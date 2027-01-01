@@ -1,0 +1,13 @@
+{
+  "name": "The same column beside an existing culvert",
+  "soil": "soil.csv",
+  "water_table": 2.0,
+  "service": [
+    {"name": "DL+LL", "P": 5000, "Mx": 300, "My": 200},
+    {"name": "+X", "P": 4200, "Mx": 200, "My": 1800},
+    {"name": "-X", "P": 4200, "Mx": 200, "My": -1600},
+    {"name": "+Y", "P": 4200, "Mx": 1500, "My": 300},
+    {"name": "-Y", "P": 4200, "Mx": -1300, "My": 300}
+  ],
+  "settings": {"keepout": [[-3.0, 0.5, -0.5, 1.2]]}
+}
