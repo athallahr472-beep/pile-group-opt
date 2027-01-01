@@ -36,6 +36,7 @@ def as_dict(c: Check) -> dict:
     v, path, peak = c.objectives
     return {
         "piles": c.n, "diameter_m": c.D, "length_m": round(float(c.L), 3), "cap_thickness_m": round(c.cap.h, 3),
+        "cap_thickness_set_by": c.cap.governing,
         "concrete_volume_m3": round(v, 2), "load_path_m": round(path, 3), "peak_to_mean": round(peak, 3),
         "elastic_peak_to_allowable": round(c.elastic_peak, 3),
         "settlement_mm": round(1000 * c.settlement, 1), "allowable_compression_kN": round(c.capacity.allow_compression, 1),
@@ -73,7 +74,8 @@ def write(result: Result, folder: str | Path) -> Path:
         out.append(f"| {label} | " + " | ".join(get(c) for _, c in rows) + " |")
     out += ["", "## Checks of the recommended design", "", "| Check | Demand / capacity |", "|---|---:|"]
     out += [f"| {k} | {v:.2f} |" for k, v in best.ratios.items()]
-    out += ["", f"Bottom steel: {best.cap.As[0]:.0f} mm2/m along x, {best.cap.As[1]:.0f} mm2/m along y.", "",
+    out += ["", f"Cap thickness {best.cap.h:.2f} m is the smallest in 50 mm steps that passes every cap check. "
+            f"It is set by {best.cap.governing}.", "", f"Bottom steel: {best.cap.As[0]:.0f} mm2/m along x, {best.cap.As[1]:.0f} mm2/m along y.", "",
             "## Pile positions and service loads", "", "| Pile | x (m) | y (m) | " + " | ".join(f"{c.name} (kN)" for c in p.service) + " |",
             "|---:|" + "---:|" * (2 + len(p.service))]
     out += [f"| {i + 1} | {x:.2f} | {y:.2f} | " + " | ".join(f"{n:.0f}" for n in best.service[:, i]) + " |"

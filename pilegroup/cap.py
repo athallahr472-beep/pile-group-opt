@@ -31,6 +31,7 @@ class CapDesign:
     polygon: np.ndarray
     ratios: dict[str, float]      # demand / capacity at thickness h
     As: tuple[float, float]       # bottom steel along x and y, mm2 per m
+    governing: str                # check that rules out a cap one step (50 mm) thinner
 
 
 def cap_polygon(xy: np.ndarray, D: float, rules: CapRules) -> np.ndarray:
@@ -144,6 +145,7 @@ def design_cap(xy: np.ndarray, D: float, N: np.ndarray, rules: CapRules = CapRul
     total = np.max(np.stack(list(ratio.values())), axis=0)
     good = np.nonzero(total <= 1.0)[0]
     i = int(good[0]) if good.size else h.size - 1
+    governing = "the minimum thickness" if i == 0 else max(ratio, key=lambda k: ratio[k][i - 1])
     minimum = 0.0018 * h[i] * 1e6
     return CapDesign(bool(good.size), float(h[i]), polygon_area(poly), poly, {k: float(v[i]) for k, v in ratio.items()},
-                     (float(max(As[0][i], minimum)), float(max(As[1][i], minimum))))
+                     (float(max(As[0][i], minimum)), float(max(As[1][i], minimum))), governing)

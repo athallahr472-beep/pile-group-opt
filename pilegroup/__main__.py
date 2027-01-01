@@ -60,6 +60,9 @@ def main(argv: list[str] | None = None) -> int:
     report, out = write(result, a.out), Path(a.out)
     if not a.no_plots:
         from . import plotting as pl
+        from .view3d import plot_3d, write_html
+        plot_3d(result.recommended, problem, out / "foundation_3d.png")
+        write_html(result.recommended, problem, out / "foundation_3d.html")
         pl.plot_soil(problem.soil, problem.diameters, problem.lengths, problem.pile, out / "soil.png")
         pl.plot_field(result, out / "field.png")
         pl.plot_pareto(result, out / "pareto.png")

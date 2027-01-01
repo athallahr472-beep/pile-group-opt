@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from pilegroup import nsga2, plotting as pl                       # noqa: E402
 from pilegroup.design import Layout                               # noqa: E402
 from pilegroup.report import as_dict, load_project, write         # noqa: E402
+from pilegroup.view3d import plot_3d, write_html                  # noqa: E402
 
 ASSETS = ROOT / "assets"
 
@@ -25,6 +26,8 @@ def example(name: str) -> dict:
     r = load_project(ROOT / "examples" / f"{name}.json").solve()
     p = r.problem
     write(r, ROOT / "examples" / "results" / name)
+    plot_3d(r.recommended, p, ASSETS / f"{name}_3d.png")
+    write_html(r.recommended, p, ROOT / "examples" / "results" / name / "foundation_3d.html")
     pl.plot_plans([("Best regular grid", r.grid), ("Recommended", r.recommended)], r, ASSETS / f"{name}_plan.png")
     pl.plot_plans([(f"Option {i + 1}", c) for i, c in enumerate(pl.alternatives(r))], r, ASSETS / f"{name}_options.png")
     if name == "building_column":

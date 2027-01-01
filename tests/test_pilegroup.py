@@ -15,6 +15,7 @@ from pilegroup.group import group_response, load_matrix, pile_loads
 from pilegroup.report import load_project, write
 from pilegroup.soil import block_capacity, head_stiffness, pile_capacity
 from pilegroup.topology import optimize_field, place_piles, plate_matrix
+from pilegroup.view3d import geometry, plot_3d, volume, write_html
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 GRID9 = np.array([[x, y] for x in (-1.5, 0, 1.5) for y in (-1.5, 0, 1.5)])
@@ -84,6 +85,9 @@ class CapTests(unittest.TestCase):
         vc = min(0.33, 0.17 * 3, 0.083 * (2 + 40 * d / (4 * b))) * np.sqrt(30) * 1000
         self.assertAlmostEqual(c.ratios["column punching"], 4000 / (0.75 * vc * 4 * b * d), places=9)
         self.assertTrue(c.ok)
+        thinner = design_cap(xy, 0.5, np.full((1, 4), 1000.0), CapRules(h_min=c.h - 0.05, h_max=c.h - 0.05))
+        self.assertFalse(thinner.ok)                          # the chosen thickness is the smallest one
+        self.assertGreater(thinner.ratios[c.governing], 1.0)
 
     def test_bending_by_hand(self):
         xy = np.array([[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]])
@@ -184,6 +188,19 @@ class DesignTests(unittest.TestCase):
             data = json.loads((Path(tmp) / "result.json").read_text())
             self.assertEqual(len(data["recommended"]["coordinates_m"]), self.result.recommended.n)
             self.assertEqual(len((Path(tmp) / "piles.csv").read_text().split()), self.result.recommended.n + 1)
+
+    def test_3d_model_has_the_design_volume(self):
+        c = self.result.recommended
+        parts = geometry(c, self.problem, sides=200)
+        self.assertAlmostEqual((volume(parts["pile"]) + volume(parts["cap"])) / c.objectives[0], 1.0, delta=0.001)
+        z = np.concatenate([p[:, 2] for p, _ in parts["pile"] + parts["cap"]])
+        self.assertAlmostEqual(z.min(), -c.L)
+        self.assertAlmostEqual(z.max(), c.cap.h)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertGreater(plot_3d(c, self.problem, Path(tmp) / "a.png").stat().st_size, 10000)
+            page = write_html(c, self.problem, Path(tmp) / "a.html").read_text(encoding="utf-8")
+            self.assertIn(f'"h":{round(c.cap.h, 2)}', page)
+            self.assertNotIn("__DATA__", page)
 
     def test_symmetry_and_collinear_rejection(self):
         soil = SoilProfile.from_csv(EXAMPLES / "soil.csv")

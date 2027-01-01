@@ -30,6 +30,8 @@
 | cap bending | 0.13 |
 | blocked area | 1.00 |
 
+Cap thickness 1.15 m is the smallest in 50 mm steps that passes every cap check. It is set by one-way shear.
+
 Bottom steel: 2517 mm2/m along x, 2070 mm2/m along y.
 
 ## Pile positions and service loads

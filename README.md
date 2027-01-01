@@ -26,7 +26,7 @@ python -m pilegroup --P 2500 --Mx 200 --My 400 --soil examples/soil.csv --water-
 python -m pilegroup examples/blocked_area.json
 ```
 
-A run takes about half a minute and writes `report.md`, `piles.csv` (coordinates and loads), `result.json` (every design on the front) and the figures to `output/`.
+A run takes about half a minute and writes `report.md`, `piles.csv` (coordinates and loads), `result.json` (every design on the front), `foundation_3d.html` (interactive 3D view) and the figures to `output/`.
 
 **Soil data** is a CSV with one row per layer. Leave `cu` and `E` empty to estimate them from the SPT blow count N.
 
@@ -70,6 +70,10 @@ Both examples use the same five service cases (P = 4200 to 5000 kN, moments up t
 
 ![Regular grid and recommended layout beside the blocked area](assets/blocked_area_plan.png)
 
+![The recommended foundation in 3D with pile length and cap thickness](assets/blocked_area_3d.png)
+
+Each run also writes `foundation_3d.html`, a page you can open offline to turn and zoom the foundation.
+
 ![Four different layouts from the front](assets/blocked_area_options.png)
 
 ![Trade-off between concrete, evenness and load path](assets/pareto.png)
@@ -80,7 +84,8 @@ Both examples use the same five service cases (P = 4200 to 5000 kN, moments up t
 2. **Topology optimization.** The cap is a Mindlin plate on a field of pile springs. Each node has a pile density from 0 to 1, where 1 is the closest allowed spacing. SIMP with an optimality criteria update moves a fixed amount of pile stiffness to where it carries all load cases with the least compliance.
 3. **First layouts.** Weighted Lloyd iterations turn the density field into separate piles. This is done for several sizes, and the best regular grid joins them in the first population.
 4. **NSGA-II.** Coordinates, number of piles, diameter and length change together. There are three objectives: concrete volume, load path length and peak-to-mean pile load.
-5. **Recommendation.** Among the designs within 10 % of the lightest one, the program takes the best balance of load path and evenness. The whole front is saved, so you can choose another one.
+5. **Cap thickness.** Every layout gets the smallest thickness, in 50 mm steps, that passes column punching, pile punching, one-way shear and bending. The report names the check that sets it.
+6. **Recommendation.** Among the designs within 10 % of the lightest one, the program takes the best balance of load path and evenness. The whole front is saved, so you can choose another one.
 
 ![Pile density and first positions](assets/field.png)
 
@@ -161,6 +166,8 @@ Satuan kN, m, kPa. P positif ke bawah, +Mx membebani tiang di +y, +My membebani 
 **Hasil contoh:**
 - Lahan bebas: grid 3 × 3 sudah paling ringan. Susunan yang disarankan memakai beton 5 % lebih banyak, tetapi rasio beban puncak terhadap rata-rata turun 14 %.
 - Ada area terlarang (gorong-gorong): 6 tiang menggantikan 9 tiang. Beton naik 3 %, jalur beban 17 % lebih pendek, dan rasio beban puncak turun 13 %. Susunan tidak teratur yang paling ringan menghemat beton 6 % dibanding grid.
+
+**Tebal pile cap dan gambar 3D:** tebal cap dihitung otomatis untuk setiap susunan, yaitu tebal terkecil per 5 cm yang lolos semua cek. Setiap hasil punya gambar 3D berukuran dan halaman `foundation_3d.html` yang bisa diputar di browser tanpa internet.
 
 **Yang dicek:** tekan dan tarik tiang, keruntuhan blok, jarak dan kelangsingan tiang, penurunan dan kemiringan, punching kolom dengan momen, punching tiang, geser satu arah, lentur pile cap, dan area terlarang. Semua batas bisa diubah di file JSON.
 

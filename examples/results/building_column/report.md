@@ -29,6 +29,8 @@
 | cap one-way shear | 0.94 |
 | cap bending | 0.16 |
 
+Cap thickness 1.10 m is the smallest in 50 mm steps that passes every cap check. It is set by one-way shear.
+
 Bottom steel: 2911 mm2/m along x, 1980 mm2/m along y.
 
 ## Pile positions and service loads
