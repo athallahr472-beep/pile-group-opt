@@ -212,3 +212,48 @@ def animate(result: Result, path, frames: int = 45) -> Path:
     FuncAnimation(fig, draw, frames=len(shots) + 12).save(path, writer=PillowWriter(fps=7), dpi=85)
     plt.close(fig)
     return path
+
+
+def plot_drawing(c: Check, problem, path) -> Path:
+    """Dimensioned 2D drawing: plan with pile coordinates, and elevation with pile length and cap thickness."""
+    p, D, h, L = c.cap.polygon, c.D, c.cap.h, c.L
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 7), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.3})
+
+    def dim(ax, p0, p1, text, xytext, **kw):
+        ax.annotate("", p0, p1, arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1, "shrinkA": 0, "shrinkB": 0})
+        ax.text(*xytext, text, color=INK, fontsize=9.5, **kw)
+
+    draw_plan(a, c.layout.xy, D, p, problem.cap.column, keepout=problem.settings.keepout)
+    lo, hi = p.min(axis=0), p.max(axis=0)
+    size, half = hi - lo, np.abs(p).max()
+    off = 0.14 * half
+    for i, (x, y) in enumerate(c.layout.xy):
+        a.text(x, y, str(i + 1), ha="center", va="center", color="white", fontsize=9, zorder=6)
+        a.text(x, y - D / 2 - 0.03 * half, f"({x:.2f}, {y:.2f})", ha="center", va="top", fontsize=7.5, zorder=6,
+               bbox={"fc": "white", "ec": "none", "alpha": 0.8, "pad": 0.6})
+    dim(a, (lo[0], hi[1] + off), (hi[0], hi[1] + off), f"{size[0]:.2f} m", (lo[0] + size[0] / 2, hi[1] + 1.2 * off), ha="center", va="bottom")
+    dim(a, (hi[0] + off, lo[1]), (hi[0] + off, hi[1]), f"{size[1]:.2f} m", (hi[0] + 1.25 * off, lo[1] + size[1] / 2), va="center", rotation=90)
+    a.set(xlim=(-1.1 * half, 1.5 * half), ylim=(-1.1 * half, 1.5 * half), title=f"Plan: {c.n} piles, D = {D:g} m")
+
+    w, bottom, top = 1.9 * half, -min(problem.soil.depth, L + 4 * D), 0.0
+    for layer in problem.soil.layers:
+        base = max(-(top + layer.thickness), bottom)
+        if -top <= bottom:
+            break
+        b.axhspan(base, -top, color="#d9c9a8" if layer.kind == "sand" else "#b9c4cf", alpha=0.55, lw=0)
+        b.text(-w * 0.97, (base - top) / 2, f"{layer.kind}\nN = {layer.N:g}", fontsize=8.5, va="center")
+        top += layer.thickness
+    if problem.soil.water_table < -bottom:
+        b.axhline(-problem.soil.water_table, xmin=0.16, color=BLUE, lw=1.1, ls="--")
+    for x in c.layout.xy[np.argsort(-c.layout.xy[:, 1]), 0]:  # far piles first
+        b.add_patch(Rectangle((x - D / 2, -L), D, L, fc=BLUE, ec="white", lw=0.7))
+    b.add_patch(Rectangle((lo[0], 0), size[0], h, fc="#c9c7c0", ec=INK, lw=1.1))
+    b.add_patch(Rectangle((-problem.cap.column[0] / 2, h), problem.cap.column[0], 1.2, fc=GREY, ec=INK, lw=0.8))
+    x = hi[0] + 0.25 * half
+    dim(b, (x, -L), (x, 0), f"L = {L:g} m", (x + 0.07 * half, -L / 2), va="center", rotation=90)
+    b.plot([hi[0], x], [h, h], color=INK, lw=0.7)
+    b.plot([hi[0], x], [0, 0], color=INK, lw=0.7)
+    b.text(x + 0.07 * half, h / 2, f"h = {h:.2f} m", fontsize=9.5, va="center")
+    b.set(xlim=(-w, w), ylim=(bottom, h + 1.8), xlabel="$x$ (m)", ylabel="level (m)", title="Elevation seen along $y$ (width not to scale)")
+    b.spines[["top", "right"]].set_visible(False)
+    return _save(fig, path)

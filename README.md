@@ -72,6 +72,8 @@ Both examples use the same five service cases (P = 4200 to 5000 kN, moments up t
 
 ![The recommended foundation in 3D with pile length and cap thickness](assets/blocked_area_3d.png)
 
+![Dimensioned plan and elevation](assets/blocked_area_2d.png)
+
 Each run also writes `foundation_3d.html`, a page you can open offline to turn and zoom the foundation.
 
 ![Four different layouts from the front](assets/blocked_area_options.png)
@@ -167,7 +169,7 @@ Satuan kN, m, kPa. P positif ke bawah, +Mx membebani tiang di +y, +My membebani 
 - Lahan bebas: grid 3 × 3 sudah paling ringan. Susunan yang disarankan memakai beton 5 % lebih banyak, tetapi rasio beban puncak terhadap rata-rata turun 14 %.
 - Ada area terlarang (gorong-gorong): 6 tiang menggantikan 9 tiang. Beton naik 3 %, jalur beban 17 % lebih pendek, dan rasio beban puncak turun 13 %. Susunan tidak teratur yang paling ringan menghemat beton 6 % dibanding grid.
 
-**Tebal pile cap dan gambar 3D:** tebal cap dihitung otomatis untuk setiap susunan, yaitu tebal terkecil per 5 cm yang lolos semua cek. Setiap hasil punya gambar 3D berukuran dan halaman `foundation_3d.html` yang bisa diputar di browser tanpa internet.
+**Tebal pile cap dan gambar 3D:** tebal cap dihitung otomatis untuk setiap susunan, yaitu tebal terkecil per 5 cm yang lolos semua cek. Setiap hasil punya gambar 2D (denah dan tampak) dan 3D berukuran, serta halaman `foundation_3d.html` yang bisa diputar di browser tanpa internet.
 
 **Yang dicek:** tekan dan tarik tiang, keruntuhan blok, jarak dan kelangsingan tiang, penurunan dan kemiringan, punching kolom dengan momen, punching tiang, geser satu arah, lentur pile cap, dan area terlarang. Semua batas bisa diubah di file JSON.
 

@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     if not a.no_plots:
         from . import plotting as pl
         from .view3d import plot_3d, write_html
+        pl.plot_drawing(result.recommended, problem, out / "drawing_2d.png")
         plot_3d(result.recommended, problem, out / "foundation_3d.png")
         write_html(result.recommended, problem, out / "foundation_3d.html")
         pl.plot_soil(problem.soil, problem.diameters, problem.lengths, problem.pile, out / "soil.png")

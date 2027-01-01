@@ -12,6 +12,7 @@ from pilegroup import nsga2
 from pilegroup.cap import cap_polygon, chord, design_cap, polygon_area
 from pilegroup.design import Layout
 from pilegroup.group import group_response, load_matrix, pile_loads
+from pilegroup.plotting import plot_drawing
 from pilegroup.report import load_project, write
 from pilegroup.soil import block_capacity, head_stiffness, pile_capacity
 from pilegroup.topology import optimize_field, place_piles, plate_matrix
@@ -197,6 +198,7 @@ class DesignTests(unittest.TestCase):
         self.assertAlmostEqual(z.min(), -c.L)
         self.assertAlmostEqual(z.max(), c.cap.h)
         with tempfile.TemporaryDirectory() as tmp:
+            self.assertGreater(plot_drawing(c, self.problem, Path(tmp) / "b.png").stat().st_size, 10000)
             self.assertGreater(plot_3d(c, self.problem, Path(tmp) / "a.png").stat().st_size, 10000)
             page = write_html(c, self.problem, Path(tmp) / "a.html").read_text(encoding="utf-8")
             self.assertIn(f'"h":{round(c.cap.h, 2)}', page)

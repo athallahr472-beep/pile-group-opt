@@ -26,6 +26,7 @@ def example(name: str) -> dict:
     r = load_project(ROOT / "examples" / f"{name}.json").solve()
     p = r.problem
     write(r, ROOT / "examples" / "results" / name)
+    pl.plot_drawing(r.recommended, p, ASSETS / f"{name}_2d.png")
     plot_3d(r.recommended, p, ASSETS / f"{name}_3d.png")
     write_html(r.recommended, p, ROOT / "examples" / "results" / name / "foundation_3d.html")
     pl.plot_plans([("Best regular grid", r.grid), ("Recommended", r.recommended)], r, ASSETS / f"{name}_plan.png")
