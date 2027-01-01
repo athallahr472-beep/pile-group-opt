@@ -1,0 +1,13 @@
+{
+  "name": "The same column with pile lengths in 3 m steps and at least two lengths",
+  "soil": "soil.csv",
+  "water_table": 2.0,
+  "service": [
+    {"name": "DL+LL", "P": 5000, "Mx": 300, "My": 200},
+    {"name": "+X", "P": 4200, "Mx": 200, "My": 1800},
+    {"name": "-X", "P": 4200, "Mx": 200, "My": -1600},
+    {"name": "+Y", "P": 4200, "Mx": 1500, "My": 300},
+    {"name": "-Y", "P": 4200, "Mx": -1300, "My": 300}
+  ],
+  "settings": {"lengths": [15, 18, 21, 24, 27, 30, 33], "length_types": 3, "length_types_min": 2}
+}

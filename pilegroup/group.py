@@ -25,24 +25,35 @@ def load_matrix(cases: list[LoadCase]) -> np.ndarray:
     return np.array([[c.P, c.My, c.Mx] for c in cases], float)
 
 
-def pile_loads(xy: np.ndarray, loads: np.ndarray) -> np.ndarray:
-    """Equal pile springs under a rigid cap: N = P/n + M x / sum(x^2), general axes. (cases, piles)"""
+def pile_loads(xy: np.ndarray, loads: np.ndarray, k: np.ndarray | None = None) -> np.ndarray:
+    """Pile springs under a rigid cap, general axes. (cases, piles)
+
+    With equal springs this is N = P/n + M x / sum(x^2). ``k`` gives each pile its own head
+    stiffness, for piles of different length.
+    """
     A = np.column_stack([np.ones(len(xy)), xy])
-    return loads @ np.linalg.pinv(A.T @ A) @ A.T
+    w = np.ones(len(xy)) if k is None else np.asarray(k, float) / np.mean(k)
+    return loads @ np.linalg.pinv(A.T @ (w[:, None] * A)) @ A.T * w
 
 
-def flexibility(xy: np.ndarray, pile: PileCapacity) -> np.ndarray:
-    """Head flexibility with pile-soil-pile interaction, ln(rm/s) / ln(rm/r0)."""
+def flexibility(xy: np.ndarray, piles: list[PileCapacity]) -> np.ndarray:
+    """Head flexibility with pile-soil-pile interaction, ln(rm/s) / ln(rm/r0).
+
+    Piles of different length share the average radius of influence rm, and the term between
+    two piles uses the geometric mean of their flexibilities, which keeps the matrix symmetric.
+    """
+    D, rm = piles[0].D, float(np.mean([p.rm for p in piles]))
     s = np.hypot(*(xy[:, None] - xy[None]).transpose(2, 0, 1))
-    np.fill_diagonal(s, pile.D / 2)
-    a = np.clip(np.log(pile.rm / np.maximum(s, pile.D / 2)) / np.log(2 * pile.rm / pile.D), 0.0, 1.0)
-    return a / pile.stiffness
+    np.fill_diagonal(s, D / 2)
+    a = np.clip(np.log(rm / np.maximum(s, D / 2)) / np.log(2 * rm / D), 0.0, 1.0)
+    root = np.array([p.stiffness for p in piles]) ** -0.5
+    return a * root[:, None] * root
 
 
-def group_response(xy: np.ndarray, loads: np.ndarray, pile: PileCapacity) -> tuple[np.ndarray, np.ndarray]:
+def group_response(xy: np.ndarray, loads: np.ndarray, piles: list[PileCapacity]) -> tuple[np.ndarray, np.ndarray]:
     """Pile reactions and cap movement (settlement, slope x, slope y) for interacting piles."""
     A = np.column_stack([np.ones(len(xy)), xy])
-    K = np.linalg.inv(flexibility(xy, pile))
+    K = np.linalg.inv(flexibility(xy, piles))
     move = np.linalg.lstsq(A.T @ K @ A, loads.T, rcond=1e-10)[0].T
     return move @ A.T @ K, move
 

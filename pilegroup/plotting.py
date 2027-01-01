@@ -76,7 +76,7 @@ def _clean(ax):
     ax.set_axisbelow(True)
 
 
-def draw_plan(ax, xy, D, polygon, column, values=None, limit=1.0, keepout=(), half=None):
+def draw_plan(ax, xy, D, polygon, column, values=None, limit=1.0, keepout=(), half=None, colors=None):
     """Cap outline, column and piles; ``values`` (share of capacity) set the pile colour and label."""
     ax.add_patch(Polygon(polygon, fc="#f3f2ee", ec=INK, lw=1.2))
     for b in keepout:
@@ -84,7 +84,7 @@ def draw_plan(ax, xy, D, polygon, column, values=None, limit=1.0, keepout=(), ha
     ax.add_patch(Rectangle((-column[0] / 2, -column[1] / 2), *column, fc="none", ec=INK, lw=1.2, ls="--", zorder=4))
     for i, (x, y) in enumerate(xy):
         v = None if values is None else values[i]
-        ax.add_patch(Circle((x, y), D / 2, fc=BLUE if v is None else LOAD(0.08 + 0.85 * min(max(v, 0), limit)), ec=INK, lw=0.8))
+        ax.add_patch(Circle((x, y), D / 2, fc=(colors[i] if colors else BLUE) if v is None else LOAD(0.08 + 0.85 * min(max(v, 0), limit)), ec=INK, lw=0.8))
         if v is not None:
             ax.text(x, y, f"{100 * v:.0f}", ha="center", va="center", fontsize=7.5, zorder=5,
                     color="white" if v > 0.55 else INK)
@@ -140,7 +140,7 @@ def plot_field(result: Result, path) -> Path:
 def plot_pareto(result: Result, path) -> Path:
     F = np.array([c.objectives for c in result.front])
     fig, ax = plt.subplots(1, 2, figsize=(10, 4), gridspec_kw={"wspace": 0.28})
-    for a, k, name in ((ax[0], 2, "peak / mean pile load"), (ax[1], 1, "load path length (m)")):
+    for a, k, name in ((ax[0], 2, "peak / mean pile utilization"), (ax[1], 1, "load path length (m)")):
         a.scatter(F[:, 0], F[:, k], s=26, color=BLUE, alpha=0.55, lw=0, label="optimized layouts")
         if result.grid:
             a.plot(result.grid.objectives[0], result.grid.objectives[k], "s", ms=9, color=GREY, mec="white", label="best regular grid")
@@ -152,9 +152,16 @@ def plot_pareto(result: Result, path) -> Path:
     return _save(fig, path)
 
 
+def length_colors(c: Check) -> dict[float, str]:
+    """One blue for each pile length in the group, darker for longer piles."""
+    values = np.unique(c.lengths)
+    steps = [0.72] if len(values) == 1 else np.linspace(0.52, 0.95, len(values))
+    return {float(v): matplotlib.colors.to_hex(LOAD(s)) for v, s in zip(values, steps)}
+
+
 def _title(c: Check) -> str:
     v, path, peak = c.objectives
-    return f"{c.n} piles, D = {c.D:g} m, L = {c.L:g} m\n{v:.1f} m$^3$, peak/mean {peak:.2f}"
+    return f"{c.n} piles, D = {c.D:g} m, L = {c.length_text} m\n{v:.1f} m$^3$, peak/mean {peak:.2f}"
 
 
 def plot_plans(checks: list[tuple[str, Check]], result: Result, path) -> Path:
@@ -202,7 +209,7 @@ def animate(result: Result, path, frames: int = 45) -> Path:
         ax[1].scatter(F[:, 0], F[:, 2], s=24, color=BLUE, alpha=0.55, lw=0, label="optimized layouts")
         ax[1].plot(c.objectives[0], c.objectives[2], "*", ms=16, color=ORANGE, mec="white", label="recommended")
         pad = 0.06 * (hi - lo)
-        ax[1].set(xlabel="concrete volume (m$^3$)", ylabel="peak / mean pile load", title=f"generation {g}",
+        ax[1].set(xlabel="concrete volume (m$^3$)", ylabel="peak / mean pile utilization", title=f"generation {g}",
                   xlim=(lo[0] - pad[0], hi[0] + pad[0]), ylim=(lo[2] - pad[2], hi[2] + pad[2]))
         ax[1].legend(frameon=False, fontsize=8, loc="upper right")
         _clean(ax[1])
@@ -216,20 +223,22 @@ def animate(result: Result, path, frames: int = 45) -> Path:
 
 def plot_drawing(c: Check, problem, path) -> Path:
     """Dimensioned 2D drawing: plan with pile coordinates, and elevation with pile length and cap thickness."""
-    p, D, h, L = c.cap.polygon, c.D, c.cap.h, c.L
+    p, D, h, L, shade = c.cap.polygon, c.D, c.cap.h, c.L, length_colors(c)
+    varied = len(shade) > 1
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 7), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.3})
 
     def dim(ax, p0, p1, text, xytext, **kw):
         ax.annotate("", p0, p1, arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1, "shrinkA": 0, "shrinkB": 0})
         ax.text(*xytext, text, color=INK, fontsize=9.5, **kw)
 
-    draw_plan(a, c.layout.xy, D, p, problem.cap.column, keepout=problem.settings.keepout)
+    draw_plan(a, c.layout.xy, D, p, problem.cap.column, keepout=problem.settings.keepout,
+              colors=[shade[float(v)] for v in c.lengths])
     lo, hi = p.min(axis=0), p.max(axis=0)
     size, half = hi - lo, np.abs(p).max()
     off = 0.14 * half
     for i, (x, y) in enumerate(c.layout.xy):
         a.text(x, y, str(i + 1), ha="center", va="center", color="white", fontsize=9, zorder=6)
-        a.text(x, y - D / 2 - 0.03 * half, f"({x:.2f}, {y:.2f})", ha="center", va="top", fontsize=7.5, zorder=6,
+        a.text(x, y - D / 2 - 0.03 * half, f"({x:.2f}, {y:.2f})" + (f"\nL = {c.lengths[i]:g} m" if varied else ""), ha="center", va="top", fontsize=7.5, zorder=6,
                bbox={"fc": "white", "ec": "none", "alpha": 0.8, "pad": 0.6})
     dim(a, (lo[0], hi[1] + off), (hi[0], hi[1] + off), f"{size[0]:.2f} m", (lo[0] + size[0] / 2, hi[1] + 1.2 * off), ha="center", va="bottom")
     dim(a, (hi[0] + off, lo[1]), (hi[0] + off, hi[1]), f"{size[1]:.2f} m", (hi[0] + 1.25 * off, lo[1] + size[1] / 2), va="center", rotation=90)
@@ -245,12 +254,17 @@ def plot_drawing(c: Check, problem, path) -> Path:
         top += layer.thickness
     if problem.soil.water_table < -bottom:
         b.axhline(-problem.soil.water_table, xmin=0.16, color=BLUE, lw=1.1, ls="--")
-    for x in c.layout.xy[np.argsort(-c.layout.xy[:, 1]), 0]:  # far piles first
-        b.add_patch(Rectangle((x - D / 2, -L), D, L, fc=BLUE, ec="white", lw=0.7))
+    for i in np.argsort(-c.layout.xy[:, 1]):                  # far piles first
+        x, v = c.layout.xy[i, 0], float(c.lengths[i])
+        b.add_patch(Rectangle((x - D / 2, -v), D, v, fc=shade[v], ec="white", lw=0.7))
+    if varied:
+        for v, color in shade.items():
+            b.plot([], [], "s", ms=9, color=color, label=f"L = {v:g} m, {np.sum(c.lengths == v)} piles")
+        b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=len(shade), frameon=False, fontsize=9, handletextpad=0.2)
     b.add_patch(Rectangle((lo[0], 0), size[0], h, fc="#c9c7c0", ec=INK, lw=1.1))
     b.add_patch(Rectangle((-problem.cap.column[0] / 2, h), problem.cap.column[0], 1.2, fc=GREY, ec=INK, lw=0.8))
     x = hi[0] + 0.25 * half
-    dim(b, (x, -L), (x, 0), f"L = {L:g} m", (x + 0.07 * half, -L / 2), va="center", rotation=90)
+    dim(b, (x, -L), (x, 0), (f"longest L = {L:g} m" if varied else f"L = {L:g} m"), (x + 0.07 * half, -L / 2), va="center", rotation=90)
     b.plot([hi[0], x], [h, h], color=INK, lw=0.7)
     b.plot([hi[0], x], [0, 0], color=INK, lw=0.7)
     b.text(x + 0.07 * half, h / 2, f"h = {h:.2f} m", fontsize=9.5, va="center")

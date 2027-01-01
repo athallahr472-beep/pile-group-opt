@@ -12,7 +12,7 @@ import numpy as np
 
 from .design import Check, Problem
 
-COLORS = {"clay": "#b9c4cf", "sand": "#d9c9a8", "cap": "#c9c7c0", "column": "#8a8984", "pile": "#2a78d6"}
+COLORS = {"clay": "#b9c4cf", "sand": "#d9c9a8", "cap": "#c9c7c0", "column": "#8a8984"}
 Face = tuple[np.ndarray, str]
 
 
@@ -35,7 +35,8 @@ def geometry(c: Check, problem: Problem, sides: int = 20) -> dict[str, list[Face
     b = np.array(problem.cap.column) / 2
     column = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * b
     return {
-        "pile": [f for xy in c.layout.xy for f in prism(xy + circle, -c.L, 0.0, "pile", max(1, round(c.L / 2)))],
+        "pile": [f for xy, v in zip(c.layout.xy, c.lengths)
+                 for f in prism(xy + circle, -v, 0.0, f"L{v:g}", max(1, round(v / 2)))],
         "cap": prism(c.cap.polygon, 0.0, c.cap.h, "cap"),
         "column": prism(column, c.cap.h, c.cap.h + 1.2, "column"),
     }
@@ -57,15 +58,17 @@ def plot_3d(c: Check, problem: Problem, path: str | Path) -> Path:
     """True-scale view of the whole foundation beside a close view of the cap, with dimensions."""
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-    from .plotting import BLUE, INK, _save, plt
+    from .plotting import BLUE, INK, _save, length_colors, plt
 
+    shade = {f"L{v:g}": color for v, color in length_colors(c).items()}
+    varied = len(shade) > 1
     parts = geometry(c, problem)
     half = np.abs(c.cap.polygon).max()
     fig = plt.figure(figsize=(11, 7.2))
     views = [fig.add_axes([0.0, 0.0, 0.46, 0.92], projection="3d"), fig.add_axes([0.45, 0.04, 0.55, 0.84], projection="3d")]
 
     def add(ax, faces, **kw):
-        ax.add_collection3d(Poly3DCollection([p for p, _ in faces], facecolors=[_shade(p, COLORS[k]) for p, k in faces], **kw))
+        ax.add_collection3d(Poly3DCollection([p for p, _ in faces], facecolors=[_shade(p, {**COLORS, **shade}[k]) for p, k in faces], **kw))
 
     def dimension(ax, a, b, text, offset, color):
         a, b = np.array(a, float), np.array(b, float)
@@ -92,7 +95,7 @@ def plot_3d(c: Check, problem: Problem, path: str | Path) -> Path:
         if near:
             cut = [xy + (np.array([[np.cos(t), np.sin(t)] for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)]) * c.D / 2)
                    for xy in c.layout.xy]
-            piles = [f for o in cut for f in prism(o, bottom, 0.0, "pile")]
+            piles = [f for o, v in zip(cut, c.lengths) for f in prism(o, max(bottom, -v), 0.0, f"L{v:g}")]
         add(ax, piles, zorder=2)
         add(ax, parts["cap"], edgecolors=INK, lw=0.9, alpha=0.62 if near else 0.9, zorder=5)
         add(ax, parts["column"], edgecolors=INK, lw=0.7, zorder=8)
@@ -107,12 +110,15 @@ def plot_3d(c: Check, problem: Problem, path: str | Path) -> Path:
     p = c.cap.polygon
     corner = p[np.argmax(p @ np.array([0.85, 0.53]))]         # on the right-hand outline of the view
     gap = np.array([0.85, 0.53])
-    dimension(views[0], [*(corner + 0.5 * gap), 0], [*(corner + 0.5 * gap), -c.L], f"  L = {c.L:g} m", np.array([*(0.1 * gap), 0]), BLUE)
+    dimension(views[0], [*(corner + 0.5 * gap), 0], [*(corner + 0.5 * gap), -c.L], f"  {'longest ' if varied else ''}L = {c.L:g} m", np.array([*(0.1 * gap), 0]), BLUE)
     dimension(views[0], [*(corner + 0.5 * gap), 0], [*(corner + 0.5 * gap), c.cap.h], f"  h = {c.cap.h:.2f} m", np.array([*(0.1 * gap), 0]), INK)
     dimension(views[1], [*(corner + 0.15 * gap), 0], [*(corner + 0.15 * gap), c.cap.h], f"  h = {c.cap.h:.2f} m", np.zeros(3), INK)
     fig.text(0.23, 0.95, "Whole foundation, true scale", ha="center", fontsize=12)
     fig.text(0.72, 0.95, f"Pile cap: {c.n} piles, D = {c.D:g} m", ha="center", fontsize=12)
     fig.text(0.72, 0.905, f"thickness set by {c.cap.governing}", ha="center", fontsize=9.5, color="#5c5b57")
+    if varied:
+        for i, (v, color) in enumerate(length_colors(c).items()):
+            fig.text(0.72, 0.075 - 0.028 * i, f"L = {v:g} m, {np.sum(c.lengths == v)} piles", color=color, ha="center", fontsize=11)
     return _save(fig, path)
 
 
@@ -156,7 +162,8 @@ function draw(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=
  const cap=()=>{solid(M.cap,$('see').checked?.6:1,'#2b2b29')},pile=()=>solid(M.pile,1);
  if(el<0){solid(M.column,1,'#2b2b29');cap();pile()}else{pile();cap();solid(M.column,1,'#2b2b29')}
  const rx=-Math.sin(az),ry=Math.cos(az),m=Math.max(...M.outline.map(p=>p[0]*rx+p[1]*ry))+.4,x=m*rx,y=m*ry;
- dim([x,y,0],[x,y,-M.L],'L = '+M.L+' m','#2a78d6');dim([x,y,0],[x,y,M.h],'h = '+M.h.toFixed(2)+' m','#2b2b29')}
+ dim([x,y,0],[x,y,-M.L],(M.toes.length?'longest ':'')+'L = '+M.L+' m','#2a78d6');
+ g.font='600 12px system-ui,sans-serif';g.textAlign='center';for(const[a,b,v,c]of M.toes){const q=pt([a,b,-v]);g.fillStyle=c;g.fillText(v+' m',q[0],q[1]+20)}g.textAlign='left';dim([x,y,0],[x,y,M.h],'h = '+M.h.toFixed(2)+' m','#2b2b29')}
 let last=null;cv.onpointerdown=e=>{last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>last=null;
 cv.onpointermove=e=>{if(!last)return;az-=(e.clientX-last[0])*.008;el=Math.max(-1.5,Math.min(1.5,el+(e.clientY-last[1])*.008));last=[e.clientX,e.clientY];draw()};
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*.001);draw()},{passive:false});
@@ -168,6 +175,8 @@ $('all').onclick=()=>view(0);$('cap').onclick=()=>view(1);$('soil').onchange=$('
 def write_html(c: Check, problem: Problem, path: str | Path) -> Path:
     """Self-contained page (no internet needed) that shows the foundation and can be turned."""
     parts = geometry(c, problem, sides=16)
+    from .plotting import length_colors
+    shade = length_colors(c)
     half = float(np.abs(c.cap.polygon).max())
     soil, top = [], 0.0
     for layer in problem.soil.layers:
@@ -175,9 +184,12 @@ def write_html(c: Check, problem: Problem, path: str | Path) -> Path:
         top += layer.thickness
     data = {
         **{k: [[np.round(p, 3).tolist(), part] for p, part in faces] for k, faces in parts.items()},
-        "outline": c.cap.polygon.round(3).tolist(), "colors": COLORS, "soil": soil,
+        "outline": c.cap.polygon.round(3).tolist(), "colors": {**COLORS, **{f"L{v:g}": color for v, color in shade.items()}},
+        "toes": [[*xy.round(3).tolist(), v, shade[v]] for v in shade
+                 for xy in [c.layout.xy[c.lengths == v][0]]] if len(shade) > 1 else [],
+        "soil": soil,
         "L": round(float(c.L), 2), "h": round(c.cap.h, 2), "half": half, "wall": max(1.5 * half, 0.16 * float(c.L)),
-        "info": [f"{c.n} piles, D = {c.D:g} m, L = {c.L:g} m", f"Cap thickness {c.cap.h:.2f} m, set by {c.cap.governing}",
+        "info": [f"{c.n} piles, D = {c.D:g} m, L = {c.length_text} m", f"Cap thickness {c.cap.h:.2f} m, set by {c.cap.governing}",
                  f"Concrete {c.objectives[0]:.1f} m³, settlement {1000 * c.settlement:.0f} mm"],
     }
     path = Path(path)

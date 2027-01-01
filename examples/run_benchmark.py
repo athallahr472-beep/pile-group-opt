@@ -35,7 +35,7 @@ def example(name: str) -> dict:
         pl.plot_soil(p.soil, p.diameters, p.lengths, p.pile, ASSETS / "soil.png")
         pl.plot_field(r, ASSETS / "field.png")
         pl.plot_pareto(r, ASSETS / "pareto.png")
-    else:
+    elif name == "blocked_area":
         pl.animate(r, ASSETS / "evolution.gif")
     return {"grid": as_dict(r.grid), "recommended": as_dict(r.recommended), "lightest": as_dict(r.lightest)}
 
@@ -43,7 +43,7 @@ def example(name: str) -> dict:
 def seeding(job: tuple[str, int]) -> tuple[str, list[list[float]]]:
     """Share of valid layouts per generation from topology-based or random first positions, without the grid seed."""
     kind, seed = job
-    p = load_project(ROOT / "examples" / "building_column.json", population=60)
+    p = load_project(ROOT / "examples" / "building_column.json", population=60, length_types=1)
     rng = np.random.default_rng(seed)
     first, field, grid = p.first_population(rng)
     p.volume_cap = p.settings.volume_range * grid.objectives[0]
@@ -63,7 +63,7 @@ def seeding(job: tuple[str, int]) -> tuple[str, list[list[float]]]:
 
 
 if __name__ == "__main__":
-    names = ["building_column", "blocked_area"]
+    names = ["building_column", "blocked_area", "stepped_lengths"]
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
         runs = pool.map(example, names)
         seeds = pool.map(seeding, [(k, s) for k in ("topology", "random") for s in range(4)])
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     for n in names:
         for k in ("grid", "recommended", "lightest"):
             d = out[n][k]
-            print(n, k, {q: d[q] for q in ("piles", "diameter_m", "length_m", "cap_thickness_m", "concrete_volume_m3", "load_path_m",
+            print(n, k, {q: d[q] for q in ("piles", "diameter_m", "lengths_m", "cap_thickness_m", "concrete_volume_m3", "load_path_m",
                                            "peak_to_mean", "elastic_peak_to_allowable", "settlement_mm")})
     for kind, logs in out["seeding"].items():
         for g in (0, 1, 5, 10, 20, 40):

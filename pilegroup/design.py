@@ -14,13 +14,15 @@ from .soil import PileCapacity, PileType, SoilProfile, block_capacity, pile_capa
 from .topology import PileField, optimize_field, place_piles
 
 GAMMA_C = 24.0
-OBJECTIVES = ("concrete volume (m3)", "load path length (m)", "peak / mean pile load")
+OBJECTIVES = ("concrete volume (m3)", "load path length (m)", "peak / mean pile utilization")
 
 
 @dataclass(frozen=True)
 class Settings:
     diameters: tuple[float, ...] = (0.4, 0.5, 0.6, 0.8, 1.0)
     lengths: tuple[float, ...] | None = None        # default: every metre the soil data allow
+    length_types: int = 3                           # different pile lengths allowed in one group; 1 = all equal
+    length_types_min: int = 1                       # 2 or more asks for different lengths even when equal ones are lighter
     n_min: int = 3                                  # two piles cannot resist moment about their own line
     n_max: int = 20
     spacing: float = 3.0                            # minimum centre distance / D
@@ -40,22 +42,25 @@ class Settings:
 
 @dataclass(frozen=True)
 class Layout:
-    """One candidate: indices into the diameter and length lists, and coordinates."""
+    """One candidate: index of the diameter, index of the length of each pile, and coordinates."""
 
     iD: int
-    iL: int
+    iL: np.ndarray                                  # one index for all piles is also accepted
     xy: np.ndarray
+
+    def __post_init__(self):
+        object.__setattr__(self, "iL", np.broadcast_to(np.asarray(self.iL, int), len(self.xy)).copy())
 
 
 @dataclass
 class Check:
     layout: Layout
     D: float
-    L: float
+    lengths: np.ndarray                             # length of each pile, m
     objectives: tuple[float, float, float]
     violation: float
     cap: CapDesign
-    capacity: PileCapacity
+    piles: list[PileCapacity]                       # capacity and stiffness of each pile
     service: np.ndarray                             # pile loads with cap weight, (cases, piles)
     reactions: np.ndarray                           # same loads with pile-soil-pile interaction
     settlement: float
@@ -71,15 +76,32 @@ class Check:
         return len(self.layout.xy)
 
     @property
+    def L(self) -> float:
+        """Longest pile, m."""
+        return float(self.lengths.max())
+
+    @property
+    def length_text(self) -> str:
+        """All lengths in the group, such as "24" or "20 / 24"."""
+        return " / ".join(f"{v:g}" for v in np.unique(self.lengths))
+
+    @property
+    def allow_compression(self) -> np.ndarray:
+        return np.array([p.allow_compression for p in self.piles])
+
+    @property
+    def allow_tension(self) -> np.ndarray:
+        return np.array([p.allow_tension for p in self.piles])
+
+    @property
     def utilization(self) -> np.ndarray:
-        """Governing share of the allowable load in each pile (rigid cap, equal springs)."""
-        return np.maximum(self.service / self.capacity.allow_compression,
-                          -self.service / self.capacity.allow_tension).max(axis=0)
+        """Governing share of the allowable load in each pile (rigid cap on pile springs)."""
+        return np.maximum(self.service / self.allow_compression, -self.service / self.allow_tension).max(axis=0)
 
     @property
     def elastic_peak(self) -> float:
         """Highest pile load with pile-soil-pile interaction / allowable load, for information."""
-        return float(self.reactions.max() / self.capacity.allow_compression)
+        return float((self.reactions / self.allow_compression).max())
 
 
 class Problem:
@@ -91,6 +113,8 @@ class Problem:
             raise ValueError("P must be positive (downward) in at least one service case")
         if settings.symmetry not in ("none", "x", "y", "xy"):
             raise ValueError("symmetry must be none, x, y or xy")
+        if not 1 <= settings.length_types_min <= settings.length_types:
+            raise ValueError("length_types must be at least length_types_min, and both at least 1")
         self.service, self.soil, self.pile, self.cap, self.settings = list(service), soil, pile, cap, settings
         self.ultimate = list(ultimate) if ultimate else [
             LoadCase(c.name, *(settings.load_factor * v for v in (c.P, c.Mx, c.My))) for c in service]
@@ -108,25 +132,26 @@ class Problem:
     # ------------------------------------------------------------------ evaluation
     def check(self, layout: Layout) -> Check:
         """All checks and objectives for one layout. ``ratios`` are demand / capacity."""
-        s, c = self.settings, self.table[layout.iD, layout.iL]
-        xy, D, L, n = layout.xy, c.D, c.L, len(layout.xy)
-        cap = design_cap(xy, D, pile_loads(xy, self.Wu), self.cap)
+        s, xy, n, D = self.settings, layout.xy, len(layout.xy), self.diameters[layout.iD]
+        piles = [self.table[layout.iD, int(j)] for j in layout.iL]
+        L, k, comp, tens = np.array([(p.L, p.stiffness, p.allow_compression, p.allow_tension) for p in piles]).T
+        cap = design_cap(xy, D, pile_loads(xy, self.Wu, k), self.cap)
         loads = self.Ws.copy()
         weight = cap.area * cap.h * GAMMA_C
         centroid = (np.roll(cap.polygon, -1, 0) + cap.polygon).mean(axis=0) / 2
         loads += weight * np.array([1.0, centroid[0], centroid[1]])
-        N = pile_loads(xy, loads)
-        R, move = group_response(xy, loads, c)
+        N = pile_loads(xy, loads, k)
+        R, move = group_response(xy, loads, piles)
         slope = float(np.hypot(move[:, 1], move[:, 2]).max())
         settle = float((move[:, :1] + move[:, 1:] @ cap.polygon.T).max())
         gap = np.hypot(*(xy[:, None] - xy[None]).transpose(2, 0, 1)) + np.eye(n) * 1e9
         size = np.ptp(xy, axis=0) + D
         ratios = {
-            "pile compression": float(N.max() / c.allow_compression),
-            "pile tension": float(max(-N.min(), 0.0) / c.allow_tension),
-            "block failure": float(loads[:, 0].max() * self.pile.fs_compression / block_capacity(self.soil, *size, L)),
+            "pile compression": float((N / comp).max()),
+            "pile tension": float(max((-N / tens).max(), 0.0)),
+            "block failure": float(loads[:, 0].max() * self.pile.fs_compression / block_capacity(self.soil, *size, L.min())),
             "pile spacing": float(s.spacing * D / gap.min()),
-            "pile slenderness": L / D / s.slenderness,
+            "pile slenderness": float(L.max() / D / s.slenderness),
             "settlement": settle / s.settlement_limit,
             "tilt": slope / s.tilt_limit,
             **{f"cap {k}": v for k, v in cap.ratios.items()},
@@ -137,15 +162,16 @@ class Problem:
         violation = sum(max(0.0, v - 1.0 - 1e-6) for v in ratios.values())
         if n < s.n_min or not carries_moment(xy, np.array([[1.0, 1.0, 1.0]])):
             violation += 10.0                       # too few piles, or all of them in one line
-        volume = n * np.pi * D**2 / 4 * L + cap.area * cap.h
+        volume = np.pi * D**2 / 4 * L.sum() + cap.area * cap.h
         reach = np.linalg.norm(np.maximum(np.abs(xy) - np.array(self.cap.column) / 2, 0.0), axis=1)
         path = float(np.mean((np.abs(N) @ reach) / np.abs(N).sum(axis=1)))
-        peak = float(np.max(np.abs(R).max(axis=1) / np.abs(R).mean(axis=1)))
-        return Check(layout, D, L, (float(volume), path, peak), float(violation), cap, c, N, R, settle, slope, ratios)
+        peak = float(np.max(np.abs(R / comp).max(axis=1) / np.abs(R / comp).mean(axis=1)))
+        return Check(layout, D, L, (float(volume), path, peak), float(violation), cap, piles, N, R, settle, slope, ratios)
 
     def evaluate(self, layout: Layout) -> tuple[tuple[float, float, float], float]:
         r = self.check(layout)
-        return r.objectives, r.violation + max(0.0, r.objectives[0] / self.volume_cap - 1.0)
+        missing = max(0, self.settings.length_types_min - len(np.unique(r.lengths)))
+        return r.objectives, r.violation + missing + max(0.0, r.objectives[0] / self.volume_cap - 1.0)
 
     # ------------------------------------------------------------------ layouts
     @staticmethod
@@ -189,38 +215,60 @@ class Problem:
         return Layout(layout.iD, layout.iL, np.round(xy / g) * g)
 
     def _mirror(self, layout: Layout) -> Layout:
-        xy = layout.xy
+        pts = np.column_stack([layout.xy, layout.iL])            # x, y, length index
         for axis, name in enumerate("xy"):
             if name in self.settings.symmetry and self.settings.symmetry != "none":
                 edge = 0.5 * self.settings.spacing * self.diameters[layout.iD]
-                keep, mid = xy[xy[:, axis] >= edge], xy[np.abs(xy[:, axis]) < edge].copy()
-                flip = np.array([-1.0, 1.0] if axis == 0 else [1.0, -1.0])
+                keep, mid = pts[pts[:, axis] >= edge], pts[np.abs(pts[:, axis]) < edge].copy()
+                flip = np.array([-1.0, 1.0, 1.0] if axis == 0 else [1.0, -1.0, 1.0])
                 mid[:, axis] = 0.0
                 new = np.vstack([keep, keep * flip, mid])
-                xy = new if 2 <= len(new) <= self.settings.n_max else xy
-        return Layout(layout.iD, layout.iL, xy)
+                pts = new if 2 <= len(new) <= self.settings.n_max else pts
+        return Layout(layout.iD, self._limit_lengths(pts[:, 2].astype(int)), pts[:, :2])
+
+    def _limit_lengths(self, iL: np.ndarray) -> np.ndarray:
+        """Keep at most ``length_types`` different lengths; the rarest one joins its nearest neighbour."""
+        iL = iL.copy()
+        while True:
+            values, count = np.unique(iL, return_counts=True)
+            if len(values) <= self.settings.length_types:
+                return iL
+            rare = values[count.argmin()]
+            rest = values[values != rare]
+            iL[iL == rare] = rest[np.abs(rest - rare).argmin()]
 
     def vary(self, a: Layout, b: Layout, rng: np.random.Generator) -> Layout:
         """Crossover of matched piles, then one or more small changes."""
         nD, nL = len(self.diameters), len(self.lengths)
-        iD, iL = (a if rng.random() < 0.5 else b).iD, (a if rng.random() < 0.5 else b).iL
-        xy = a.xy.copy()
+        iD, from_b = (a if rng.random() < 0.5 else b).iD, rng.random() < 0.5
+        xy, iL = a.xy.copy(), a.iL.copy()
         if rng.random() < 0.8:
             i, j = linear_sum_assignment(((a.xy[:, None] - b.xy[None]) ** 2).sum(-1))
             t = rng.uniform(-0.2, 1.2, (len(i), 1)) if rng.random() < 0.5 else (rng.random((len(i), 1)) < 0.5)
             xy[i] = a.xy[i] + t * (b.xy[j] - a.xy[i])
+            if from_b:
+                iL[i] = b.iL[j]
         D = self.diameters[iD]
         u = rng.random(7)
         if u[0] < 0.25:
-            iL = int(np.clip(iL + rng.integers(-3, 4), 0, nL - 1))
+            iL = np.clip(iL + rng.integers(-3, 4), 0, nL - 1)
+        if self.settings.length_types > 1 and rng.random() < 0.3:          # some piles get another length
+            hit = rng.random(len(iL)) < 0.3
+            hit[rng.integers(len(iL))] = True
+            iL[hit] = np.clip(iL[hit] + rng.integers(-6, 7), 0, nL - 1) if rng.random() < 0.6 else iL[rng.integers(len(iL))]
+        if len(np.unique(iL)) < self.settings.length_types_min:
+            hit = rng.random(len(iL)) < 0.5
+            iL[hit] = np.clip(iL[hit] + rng.integers(-6, 7), 0, nL - 1)
         if u[1] < 0.10:
             new = int(np.clip(iD + rng.choice((-1, 1)), 0, nD - 1))
             xy, iD = xy * self.diameters[new] / D, new
             D = self.diameters[iD]
         if u[2] < 0.12 and len(xy) > self.settings.n_min:
-            xy = np.delete(xy, rng.integers(len(xy)), axis=0)
+            gone = rng.integers(len(xy))
+            xy, iL = np.delete(xy, gone, axis=0), np.delete(iL, gone)
         elif u[2] > 0.88 and len(xy) < self.settings.n_max:
-            xy = np.vstack([xy, xy[rng.integers(len(xy))] + rng.normal(0, 2 * D, 2)])
+            near = rng.integers(len(xy))
+            xy, iL = np.vstack([xy, xy[near] + rng.normal(0, 2 * D, 2)]), np.append(iL, iL[near])
         if u[3] < 0.5:
             hit = rng.random(len(xy)) < max(0.3, 1 / len(xy))
             xy = xy + hit[:, None] * rng.normal(0, 0.8 * D * 10 ** rng.uniform(-1.3, 0), xy.shape)
@@ -230,12 +278,11 @@ class Problem:
             xy = xy - xy.mean(axis=0)
         if u[6] < 0.08:                             # mirror one half onto the other
             axis = rng.integers(2)
-            keep = xy[xy[:, axis] > 0.5 * D]
-            mid = xy[np.abs(xy[:, axis]) <= 0.5 * D]
+            keep, mid = xy[:, axis] > 0.5 * D, np.abs(xy[:, axis]) <= 0.5 * D
             mirror = np.array([-1, 1] if axis == 0 else [1, -1])
-            both = np.vstack([keep, keep * mirror, mid])
+            both = np.vstack([xy[keep], xy[keep] * mirror, xy[mid]])
             if 2 <= len(both) <= self.settings.n_max:
-                xy = both
+                xy, iL = both, np.concatenate([iL[keep], iL[keep], iL[mid]])
         return self.tidy(Layout(iD, iL, xy), rng)
 
     def grid(self, iD: int, iL: int, nx: int, ny: int, pitch: float, centre=(0.0, 0.0)) -> Layout:
@@ -297,6 +344,12 @@ class Problem:
         fields = [self.pile_field(*w) for w in wanted]
         grid = self.best_grid()                     # the conventional answer competes from the start
         out = [self.tidy(grid.layout, rng)] if grid else []
+        if grid and self.settings.length_types_min > 1:             # the same grid with some other lengths
+            for _ in range(self.settings.population // 5):
+                iL = grid.layout.iL.copy()
+                hit = rng.choice(grid.n, rng.integers(1, grid.n), replace=False)
+                iL[hit] = np.clip(iL[hit] + rng.choice((-2, -1, 1, 2)), 0, len(self.lengths) - 1)
+                out.append(self.tidy(Layout(grid.layout.iD, iL, grid.layout.xy), rng))
         while len(out) < self.settings.population:
             k = len(out) % len(wanted)
             iD, iL, n = wanted[k]

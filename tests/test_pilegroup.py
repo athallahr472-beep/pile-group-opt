@@ -62,12 +62,29 @@ class GroupTests(unittest.TestCase):
         soil = SoilProfile([Layer(40, "clay", cu=60)])
         W = load_matrix([LoadCase("a", 9000, 500, -700)])
         pile = pile_capacity(soil, 0.5, 20.0)
-        R, move = group_response(GRID9, W, pile)
+        R, move = group_response(GRID9, W, [pile] * 9)
         np.testing.assert_allclose(R @ np.column_stack([np.ones(9), GRID9]), W, rtol=1e-8, atol=1e-6)
-        R, move = group_response(GRID9, load_matrix([LoadCase("a", 9000)]), pile)
+        R, move = group_response(GRID9, load_matrix([LoadCase("a", 9000)]), [pile] * 9)
         self.assertGreater(R[0, 0], R[0, 1])                 # corner > edge > centre
         self.assertGreater(R[0, 1], R[0, 4])
         self.assertGreater(move[0, 0], 1000 / pile.stiffness)
+
+
+    def test_different_lengths(self):
+        soil = SoilProfile([Layer(40, "clay", cu=60)])
+        long, short = pile_capacity(soil, 0.5, 24.0), pile_capacity(soil, 0.5, 16.0)
+        self.assertGreater(long.stiffness, short.stiffness)
+        # two long piles at +x, two short ones at -x: statics alone fixes the load of each row
+        xy = np.array([[1.5, 1.0], [1.5, -1.0], [-1.5, 1.0], [-1.5, -1.0]])
+        N = pile_loads(xy, load_matrix([LoadCase("a", 4000, My=900)]), [long.stiffness] * 2 + [short.stiffness] * 2)[0]
+        np.testing.assert_allclose(N, [1150, 1150, 850, 850])
+        # a symmetric group under pure axial load settles evenly, so the loads follow the stiffness
+        piles = [long if abs(x) + abs(y) == 0 else short for x, y in GRID9]
+        k = np.array([p.stiffness for p in piles])
+        np.testing.assert_allclose(pile_loads(GRID9, load_matrix([LoadCase("a", 9000)]), k)[0], 9000 * k / k.sum())
+        W = load_matrix([LoadCase("a", 9000, 500, -700)])
+        R, _ = group_response(GRID9, W, piles)
+        np.testing.assert_allclose(R @ np.column_stack([np.ones(9), GRID9]), W, rtol=1e-8, atol=1e-6)
 
 
 class CapTests(unittest.TestCase):
@@ -169,7 +186,7 @@ class DesignTests(unittest.TestCase):
             self.assertTrue(c.feasible)
             d = np.hypot(*(c.layout.xy[:, None] - c.layout.xy[None]).transpose(2, 0, 1)) + 1e9 * np.eye(c.n)
             self.assertGreaterEqual(d.min(), s.spacing * c.D - 1e-5)
-            self.assertLessEqual(c.service.max(), c.capacity.allow_compression * (1 + 1e-5))
+            self.assertLessEqual((c.service / c.allow_compression).max(), 1 + 1e-5)
             np.testing.assert_allclose(c.layout.xy / s.grid, np.round(c.layout.xy / s.grid), atol=1e-6)
             for x0, y0, x1, y1 in s.keepout:                  # closest point of the blocked rectangle
                 q = np.clip(c.layout.xy, [x0, y0], [x1, y1])
@@ -203,6 +220,17 @@ class DesignTests(unittest.TestCase):
             page = write_html(c, self.problem, Path(tmp) / "a.html").read_text(encoding="utf-8")
             self.assertIn(f'"h":{round(c.cap.h, 2)}', page)
             self.assertNotIn("__DATA__", page)
+
+    def test_stepped_lengths(self):
+        r = load_project(EXAMPLES / "stepped_lengths.json", generations=12, population=40).solve()
+        for c in r.front:
+            self.assertIn(len(np.unique(c.lengths)), (2, 3))
+            self.assertTrue(set(c.lengths) <= set(r.problem.lengths))
+            self.assertLessEqual((c.service / c.allow_compression).max(), 1 + 1e-5)
+            pile = np.pi * c.D**2 / 4 * c.lengths.sum()
+            self.assertAlmostEqual(c.objectives[0], pile + c.cap.area * c.cap.h)
+        equal = load_project(EXAMPLES / "building_column.json", generations=3, population=40, length_types=1).solve()
+        self.assertTrue(all(len(np.unique(c.lengths)) == 1 for c in equal.front))
 
     def test_symmetry_and_collinear_rejection(self):
         soil = SoilProfile.from_csv(EXAMPLES / "soil.csv")

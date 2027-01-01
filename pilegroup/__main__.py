@@ -23,6 +23,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--column", type=float, nargs=2, default=(0.5, 0.5), metavar=("X", "Y"), help="column size, m")
     ap.add_argument("--method", choices=("bored", "driven"), default="bored")
     ap.add_argument("--symmetry", choices=("none", "x", "y", "xy"))
+    ap.add_argument("--length-types", type=int, metavar="N", help="different pile lengths allowed in one group (default 3, 1 = all equal)")
+    ap.add_argument("--vary-lengths", action="store_true", help="ask for at least two pile lengths, even when equal ones are lighter")
     ap.add_argument("--generations", type=int)
     ap.add_argument("--population", type=int)
     ap.add_argument("--seed", type=int)
@@ -36,7 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     from .report import load_project, write
     from .soil import PileType, SoilProfile
 
-    chosen = {k: getattr(a, k) for k in ("symmetry", "generations", "population", "seed") if getattr(a, k) is not None}
+    chosen = {k: getattr(a, k) for k in ("symmetry", "length_types", "generations", "population", "seed") if getattr(a, k) is not None}
+    if a.vary_lengths:
+        chosen["length_types_min"] = 2
     try:
         if a.project:
             problem = load_project(a.project, **chosen)

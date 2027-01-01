@@ -1,0 +1,9502 @@
+{
+ "recommended": {
+  "piles": 6,
+  "diameter_m": 0.5,
+  "lengths_m": [
+   27.0,
+   27.0,
+   27.0,
+   30.0,
+   27.0,
+   30.0
+  ],
+  "cap_thickness_m": 1.2,
+  "cap_thickness_set_by": "one-way shear",
+  "concrete_volume_m3": 45.93,
+  "load_path_m": 1.049,
+  "peak_to_mean": 1.602,
+  "elastic_peak_to_allowable": 1.024,
+  "settlement_mm": 16.9,
+  "allowable_compression_kN": [
+   1158.5,
+   1158.5,
+   1158.5,
+   1243.3,
+   1158.5,
+   1243.3
+  ],
+  "coordinates_m": [
+   [
+    -1.25,
+    -1.2
+   ],
+   [
+    -1.35,
+    0.4
+   ],
+   [
+    1.35,
+    -1.15
+   ],
+   [
+    -0.05,
+    1.35
+   ],
+   [
+    1.45,
+    0.8
+   ],
+   [
+    0.1,
+    -0.2
+   ]
+  ],
+  "cap_outline_m": [
+   [
+    -1.75,
+    0.0
+   ],
+   [
+    -1.65,
+    -1.6
+   ],
+   [
+    -0.85,
+    -1.6
+   ],
+   [
+    1.75,
+    -1.55
+   ],
+   [
+    1.85,
+    0.4
+   ],
+   [
+    1.85,
+    1.2
+   ],
+   [
+    0.35,
+    1.75
+   ],
+   [
+    -0.45,
+    1.75
+   ],
+   [
+    -1.75,
+    0.8
+   ]
+  ],
+  "cap_steel_mm2_per_m": [
+   2472,
+   2160
+  ],
+  "checks": {
+   "pile compression": 0.968,
+   "pile tension": 0.0,
+   "block failure": 0.0,
+   "pile spacing": 0.963,
+   "pile slenderness": 1.0,
+   "settlement": 0.678,
+   "tilt": 0.502,
+   "cap column punching": 0.772,
+   "cap pile punching": 0.471,
+   "cap one-way shear": 0.9,
+   "cap bending": 0.122
+  }
+ },
+ "lightest": {
+  "piles": 6,
+  "diameter_m": 0.5,
+  "lengths_m": [
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   27.0,
+   24.0
+  ],
+  "cap_thickness_m": 1.35,
+  "cap_thickness_set_by": "one-way shear",
+  "concrete_volume_m3": 42.24,
+  "load_path_m": 1.155,
+  "peak_to_mean": 1.57,
+  "elastic_peak_to_allowable": 1.097,
+  "settlement_mm": 16.3,
+  "allowable_compression_kN": [
+   1073.7,
+   1073.7,
+   1073.7,
+   1073.7,
+   1158.5,
+   1073.7
+  ],
+  "coordinates_m": [
+   [
+    1.55,
+    -0.8
+   ],
+   [
+    1.55,
+    0.75
+   ],
+   [
+    -1.55,
+    -0.7
+   ],
+   [
+    -1.5,
+    0.8
+   ],
+   [
+    0.05,
+    0.95
+   ],
+   [
+    0.05,
+    -0.95
+   ]
+  ],
+  "cap_outline_m": [
+   [
+    -1.95,
+    -1.1
+   ],
+   [
+    -0.35,
+    -1.35
+   ],
+   [
+    0.45,
+    -1.35
+   ],
+   [
+    1.95,
+    -1.2
+   ],
+   [
+    1.95,
+    1.15
+   ],
+   [
+    0.45,
+    1.35
+   ],
+   [
+    -0.35,
+    1.35
+   ],
+   [
+    -1.9,
+    1.2
+   ],
+   [
+    -1.95,
+    -0.3
+   ]
+  ],
+  "cap_steel_mm2_per_m": [
+   2938,
+   2430
+  ],
+  "checks": {
+   "pile compression": 0.993,
+   "pile tension": 0.0,
+   "block failure": 0.0,
+   "pile spacing": 0.999,
+   "pile slenderness": 0.9,
+   "settlement": 0.651,
+   "tilt": 0.532,
+   "cap column punching": 0.636,
+   "cap pile punching": 0.38,
+   "cap one-way shear": 0.918,
+   "cap bending": 0.127
+  }
+ },
+ "regular_grid": {
+  "piles": 9,
+  "diameter_m": 0.4,
+  "lengths_m": [
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   24.0
+  ],
+  "cap_thickness_m": 1.1,
+  "cap_thickness_set_by": "column punching",
+  "concrete_volume_m3": 37.71,
+  "load_path_m": 1.019,
+  "peak_to_mean": 2.124,
+  "elastic_peak_to_allowable": 1.348,
+  "settlement_mm": 19.2,
+  "allowable_compression_kN": [
+   783.6,
+   783.6,
+   783.6,
+   783.6,
+   783.6,
+   783.6,
+   783.6,
+   783.6,
+   783.6
+  ],
+  "coordinates_m": [
+   [
+    -1.2,
+    -1.2
+   ],
+   [
+    0.0,
+    -1.2
+   ],
+   [
+    1.2,
+    -1.2
+   ],
+   [
+    -1.2,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.2,
+    0.0
+   ],
+   [
+    -1.2,
+    1.2
+   ],
+   [
+    0.0,
+    1.2
+   ],
+   [
+    1.2,
+    1.2
+   ]
+  ],
+  "cap_outline_m": [
+   [
+    -1.55,
+    -1.55
+   ],
+   [
+    1.55,
+    -1.55
+   ],
+   [
+    1.55,
+    1.55
+   ],
+   [
+    -1.55,
+    1.55
+   ]
+  ],
+  "cap_steel_mm2_per_m": [
+   2629,
+   2473
+  ],
+  "checks": {
+   "pile compression": 0.986,
+   "pile tension": 0.0,
+   "block failure": 0.0,
+   "pile spacing": 1.0,
+   "pile slenderness": 1.0,
+   "settlement": 0.77,
+   "tilt": 0.595,
+   "cap column punching": 0.98,
+   "cap pile punching": 0.436,
+   "cap one-way shear": 0.732,
+   "cap bending": 0.143
+  }
+ },
+ "front": [
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.24,
+   "load_path_m": 1.155,
+   "peak_to_mean": 1.57,
+   "elastic_peak_to_allowable": 1.097,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     -0.8
+    ],
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     -0.7
+    ],
+    [
+     -1.5,
+     0.8
+    ],
+    [
+     0.05,
+     0.95
+    ],
+    [
+     0.05,
+     -0.95
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.1
+    ],
+    [
+     -0.35,
+     -1.35
+    ],
+    [
+     0.45,
+     -1.35
+    ],
+    [
+     1.95,
+     -1.2
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.35
+    ],
+    [
+     -0.35,
+     1.35
+    ],
+    [
+     -1.9,
+     1.2
+    ],
+    [
+     -1.95,
+     -0.3
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2938,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.993,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.999,
+    "pile slenderness": 0.9,
+    "settlement": 0.651,
+    "tilt": 0.532,
+    "cap column punching": 0.636,
+    "cap pile punching": 0.38,
+    "cap one-way shear": 0.918,
+    "cap bending": 0.127
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.4,
+   "load_path_m": 1.167,
+   "peak_to_mean": 1.566,
+   "elastic_peak_to_allowable": 1.084,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     -1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     -0.75
+    ],
+    [
+     0.05,
+     0.95
+    ],
+    [
+     0.05,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.4
+    ],
+    [
+     0.45,
+     -1.4
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.35
+    ],
+    [
+     -0.35,
+     1.35
+    ],
+    [
+     -1.95,
+     1.15
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2893,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.99,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 0.9,
+    "settlement": 0.658,
+    "tilt": 0.552,
+    "cap column punching": 0.644,
+    "cap pile punching": 0.372,
+    "cap one-way shear": 0.928,
+    "cap bending": 0.125
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.5,
+   "load_path_m": 1.17,
+   "peak_to_mean": 1.549,
+   "elastic_peak_to_allowable": 1.083,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     1.55,
+     -0.85
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     -1.55,
+     -0.7
+    ],
+    [
+     0.05,
+     0.95
+    ],
+    [
+     0.05,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.1
+    ],
+    [
+     -0.35,
+     -1.4
+    ],
+    [
+     0.45,
+     -1.4
+    ],
+    [
+     1.95,
+     -1.25
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.35
+    ],
+    [
+     -0.35,
+     1.35
+    ],
+    [
+     -1.9,
+     1.25
+    ],
+    [
+     -1.95,
+     -0.3
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2885,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.981,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.995,
+    "pile slenderness": 0.9,
+    "settlement": 0.65,
+    "tilt": 0.525,
+    "cap column punching": 0.645,
+    "cap pile punching": 0.373,
+    "cap one-way shear": 0.901,
+    "cap bending": 0.124
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.82,
+   "load_path_m": 1.151,
+   "peak_to_mean": 1.578,
+   "elastic_peak_to_allowable": 1.086,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     0.9
+    ],
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     -1.5,
+     -0.65
+    ],
+    [
+     0.05,
+     -1.05
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.45
+    ],
+    [
+     0.45,
+     -1.45
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.3
+    ],
+    [
+     -0.35,
+     1.3
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2871,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.984,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 0.9,
+    "settlement": 0.658,
+    "tilt": 0.545,
+    "cap column punching": 0.643,
+    "cap pile punching": 0.388,
+    "cap one-way shear": 0.921,
+    "cap bending": 0.124
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.82,
+   "load_path_m": 1.151,
+   "peak_to_mean": 1.549,
+   "elastic_peak_to_allowable": 1.066,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     0.95
+    ],
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     -1.5,
+     -0.65
+    ],
+    [
+     0.05,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.4
+    ],
+    [
+     0.45,
+     -1.4
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.35
+    ],
+    [
+     -0.35,
+     1.35
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2867,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.971,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 0.9,
+    "settlement": 0.655,
+    "tilt": 0.522,
+    "cap column punching": 0.645,
+    "cap pile punching": 0.381,
+    "cap one-way shear": 0.919,
+    "cap bending": 0.123
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.87,
+   "load_path_m": 1.259,
+   "peak_to_mean": 1.523,
+   "elastic_peak_to_allowable": 1.058,
+   "settlement_mm": 16.1,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.4,
+     0.75
+    ],
+    [
+     1.45,
+     -0.8
+    ],
+    [
+     -1.35,
+     0.8
+    ],
+    [
+     -1.45,
+     -0.75
+    ],
+    [
+     0.05,
+     1.6
+    ],
+    [
+     -0.0,
+     -1.35
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.15
+    ],
+    [
+     -0.4,
+     -1.75
+    ],
+    [
+     0.4,
+     -1.75
+    ],
+    [
+     1.85,
+     -1.2
+    ],
+    [
+     1.85,
+     -0.4
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.45,
+     2.0
+    ],
+    [
+     -0.35,
+     2.0
+    ],
+    [
+     -1.75,
+     1.2
+    ],
+    [
+     -1.85,
+     -0.35
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2252,
+    2221
+   ],
+   "checks": {
+    "pile compression": 0.993,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.967,
+    "pile slenderness": 0.9,
+    "settlement": 0.643,
+    "tilt": 0.456,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.406,
+    "cap one-way shear": 0.998,
+    "cap bending": 0.111
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 42.87,
+   "load_path_m": 1.259,
+   "peak_to_mean": 1.495,
+   "elastic_peak_to_allowable": 1.038,
+   "settlement_mm": 16.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.4,
+     0.75
+    ],
+    [
+     1.45,
+     -0.8
+    ],
+    [
+     -1.35,
+     0.8
+    ],
+    [
+     -1.45,
+     -0.75
+    ],
+    [
+     0.05,
+     1.55
+    ],
+    [
+     0.0,
+     -1.4
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.15
+    ],
+    [
+     -0.4,
+     -1.8
+    ],
+    [
+     0.4,
+     -1.8
+    ],
+    [
+     1.85,
+     -1.2
+    ],
+    [
+     1.85,
+     -0.4
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.45,
+     1.95
+    ],
+    [
+     -0.35,
+     1.95
+    ],
+    [
+     -1.75,
+     1.2
+    ],
+    [
+     -1.85,
+     -0.35
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2251,
+    2195
+   ],
+   "checks": {
+    "pile compression": 0.986,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.967,
+    "pile slenderness": 0.9,
+    "settlement": 0.64,
+    "tilt": 0.431,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.403,
+    "cap one-way shear": 0.997,
+    "cap bending": 0.111
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.17,
+   "load_path_m": 1.166,
+   "peak_to_mean": 1.539,
+   "elastic_peak_to_allowable": 1.061,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     1.6,
+     -0.8
+    ],
+    [
+     -1.45,
+     0.85
+    ],
+    [
+     -1.45,
+     -0.7
+    ],
+    [
+     0.05,
+     1.05
+    ],
+    [
+     0.05,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.1
+    ],
+    [
+     -0.35,
+     -1.4
+    ],
+    [
+     0.45,
+     -1.4
+    ],
+    [
+     2.0,
+     -1.2
+    ],
+    [
+     2.0,
+     -0.4
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.45
+    ],
+    [
+     -0.35,
+     1.45
+    ],
+    [
+     -1.85,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2778,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.969,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.991,
+    "pile slenderness": 0.9,
+    "settlement": 0.653,
+    "tilt": 0.5,
+    "cap column punching": 0.664,
+    "cap pile punching": 0.368,
+    "cap one-way shear": 0.943,
+    "cap bending": 0.12
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.2,
+   "load_path_m": 1.019,
+   "peak_to_mean": 1.671,
+   "elastic_peak_to_allowable": 1.091,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.15
+    ],
+    [
+     -1.3,
+     0.5
+    ],
+    [
+     1.3,
+     -1.1
+    ],
+    [
+     -0.05,
+     1.4
+    ],
+    [
+     1.4,
+     0.7
+    ],
+    [
+     0.05,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.1
+    ],
+    [
+     -1.6,
+     -1.55
+    ],
+    [
+     -0.8,
+     -1.55
+    ],
+    [
+     1.7,
+     -1.5
+    ],
+    [
+     1.8,
+     0.3
+    ],
+    [
+     1.8,
+     1.1
+    ],
+    [
+     0.35,
+     1.8
+    ],
+    [
+     -0.45,
+     1.8
+    ],
+    [
+     -1.7,
+     0.9
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2542,
+    2070
+   ],
+   "checks": {
+    "pile compression": 0.995,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 0.9,
+    "settlement": 0.674,
+    "tilt": 0.524,
+    "cap column punching": 0.849,
+    "cap pile punching": 0.524,
+    "cap one-way shear": 0.993,
+    "cap bending": 0.131
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.24,
+   "load_path_m": 1.213,
+   "peak_to_mean": 1.529,
+   "elastic_peak_to_allowable": 1.067,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.8
+    ],
+    [
+     1.55,
+     -0.8
+    ],
+    [
+     -1.55,
+     0.8
+    ],
+    [
+     -1.55,
+     -0.8
+    ],
+    [
+     0.05,
+     1.05
+    ],
+    [
+     0.05,
+     -1.1
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.2
+    ],
+    [
+     -0.35,
+     -1.5
+    ],
+    [
+     0.45,
+     -1.5
+    ],
+    [
+     1.95,
+     -1.2
+    ],
+    [
+     1.95,
+     1.2
+    ],
+    [
+     0.45,
+     1.45
+    ],
+    [
+     -0.35,
+     1.45
+    ],
+    [
+     -1.95,
+     1.2
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2693,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.99,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 0.9,
+    "settlement": 0.653,
+    "tilt": 0.499,
+    "cap column punching": 0.681,
+    "cap pile punching": 0.37,
+    "cap one-way shear": 0.881,
+    "cap bending": 0.116
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.32,
+   "load_path_m": 1.251,
+   "peak_to_mean": 1.481,
+   "elastic_peak_to_allowable": 1.031,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.4,
+     0.7
+    ],
+    [
+     1.45,
+     -0.8
+    ],
+    [
+     -1.35,
+     0.8
+    ],
+    [
+     -1.45,
+     -0.8
+    ],
+    [
+     0.05,
+     1.5
+    ],
+    [
+     -0.0,
+     -1.4
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.2
+    ],
+    [
+     -0.4,
+     -1.8
+    ],
+    [
+     0.4,
+     -1.8
+    ],
+    [
+     1.85,
+     -1.2
+    ],
+    [
+     1.85,
+     -0.4
+    ],
+    [
+     1.8,
+     1.1
+    ],
+    [
+     0.45,
+     1.9
+    ],
+    [
+     -0.35,
+     1.9
+    ],
+    [
+     -1.75,
+     1.2
+    ],
+    [
+     -1.85,
+     -0.4
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2250,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.994,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.999,
+    "pile slenderness": 0.9,
+    "settlement": 0.648,
+    "tilt": 0.443,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.368,
+    "cap one-way shear": 0.853,
+    "cap bending": 0.102
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.34,
+   "load_path_m": 0.997,
+   "peak_to_mean": 1.69,
+   "elastic_peak_to_allowable": 1.104,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.1
+    ],
+    [
+     -1.3,
+     0.5
+    ],
+    [
+     1.3,
+     -1.05
+    ],
+    [
+     -0.05,
+     1.35
+    ],
+    [
+     1.4,
+     0.65
+    ],
+    [
+     0.05,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.1
+    ],
+    [
+     -1.6,
+     -1.5
+    ],
+    [
+     -0.8,
+     -1.5
+    ],
+    [
+     1.7,
+     -1.45
+    ],
+    [
+     1.8,
+     0.25
+    ],
+    [
+     1.8,
+     1.05
+    ],
+    [
+     0.35,
+     1.75
+    ],
+    [
+     -0.45,
+     1.75
+    ],
+    [
+     -1.7,
+     0.9
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2491,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.998,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.992,
+    "pile slenderness": 0.9,
+    "settlement": 0.678,
+    "tilt": 0.551,
+    "cap column punching": 0.775,
+    "cap pile punching": 0.487,
+    "cap one-way shear": 0.848,
+    "cap bending": 0.123
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.41,
+   "load_path_m": 1.005,
+   "peak_to_mean": 1.672,
+   "elastic_peak_to_allowable": 1.093,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.25,
+     -1.1
+    ],
+    [
+     -1.3,
+     0.5
+    ],
+    [
+     1.3,
+     -1.05
+    ],
+    [
+     -0.0,
+     1.3
+    ],
+    [
+     1.45,
+     0.7
+    ],
+    [
+     0.05,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.1
+    ],
+    [
+     -1.65,
+     -1.5
+    ],
+    [
+     -0.85,
+     -1.5
+    ],
+    [
+     1.7,
+     -1.45
+    ],
+    [
+     1.85,
+     0.3
+    ],
+    [
+     1.85,
+     1.1
+    ],
+    [
+     0.4,
+     1.7
+    ],
+    [
+     -0.4,
+     1.7
+    ],
+    [
+     -1.7,
+     0.9
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2558,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.985,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.999,
+    "pile slenderness": 0.9,
+    "settlement": 0.679,
+    "tilt": 0.566,
+    "cap column punching": 0.775,
+    "cap pile punching": 0.469,
+    "cap one-way shear": 0.896,
+    "cap bending": 0.126
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.51,
+   "load_path_m": 1.212,
+   "peak_to_mean": 1.477,
+   "elastic_peak_to_allowable": 1.017,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.75
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     1.2
+    ],
+    [
+     1.5,
+     -0.75
+    ],
+    [
+     -1.5,
+     -0.65
+    ],
+    [
+     0.05,
+     -1.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.6
+    ],
+    [
+     0.45,
+     -1.6
+    ],
+    [
+     1.9,
+     -1.15
+    ],
+    [
+     1.9,
+     1.15
+    ],
+    [
+     0.45,
+     1.6
+    ],
+    [
+     -0.35,
+     1.6
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2503,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.978,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 0.9,
+    "settlement": 0.654,
+    "tilt": 0.463,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.368,
+    "cap one-way shear": 0.917,
+    "cap bending": 0.112
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.54,
+   "load_path_m": 1.232,
+   "peak_to_mean": 1.461,
+   "elastic_peak_to_allowable": 1.004,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     -0.7
+    ],
+    [
+     1.5,
+     0.8
+    ],
+    [
+     -1.4,
+     -0.75
+    ],
+    [
+     -1.4,
+     0.75
+    ],
+    [
+     0.1,
+     1.5
+    ],
+    [
+     0.05,
+     -1.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.8,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.65
+    ],
+    [
+     0.45,
+     -1.65
+    ],
+    [
+     1.85,
+     -1.1
+    ],
+    [
+     1.9,
+     0.4
+    ],
+    [
+     1.9,
+     1.2
+    ],
+    [
+     0.5,
+     1.9
+    ],
+    [
+     -0.3,
+     1.9
+    ],
+    [
+     -1.8,
+     1.15
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2284,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.983,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 0.9,
+    "settlement": 0.646,
+    "tilt": 0.477,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.377,
+    "cap one-way shear": 0.953,
+    "cap bending": 0.107
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.62,
+   "load_path_m": 1.22,
+   "peak_to_mean": 1.463,
+   "elastic_peak_to_allowable": 1.008,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.75
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     1.2
+    ],
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     -1.5,
+     -0.65
+    ],
+    [
+     0.05,
+     -1.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.6
+    ],
+    [
+     0.45,
+     -1.6
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     -0.35
+    ],
+    [
+     1.9,
+     1.15
+    ],
+    [
+     0.45,
+     1.6
+    ],
+    [
+     -0.35,
+     1.6
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2534,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.977,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 0.9,
+    "settlement": 0.654,
+    "tilt": 0.459,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.369,
+    "cap one-way shear": 0.967,
+    "cap bending": 0.114
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.65,
+   "load_path_m": 1.272,
+   "peak_to_mean": 1.451,
+   "elastic_peak_to_allowable": 0.996,
+   "settlement_mm": 16.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     -0.8
+    ],
+    [
+     1.4,
+     0.8
+    ],
+    [
+     -1.35,
+     -0.65
+    ],
+    [
+     -1.4,
+     0.9
+    ],
+    [
+     0.05,
+     1.6
+    ],
+    [
+     0.0,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.8,
+     0.5
+    ],
+    [
+     -1.75,
+     -1.05
+    ],
+    [
+     -0.4,
+     -1.85
+    ],
+    [
+     0.4,
+     -1.85
+    ],
+    [
+     1.85,
+     -1.2
+    ],
+    [
+     1.85,
+     -0.4
+    ],
+    [
+     1.8,
+     1.2
+    ],
+    [
+     0.45,
+     2.0
+    ],
+    [
+     -0.35,
+     2.0
+    ],
+    [
+     -1.8,
+     1.3
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2178,
+    2294
+   ],
+   "checks": {
+    "pile compression": 0.991,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.967,
+    "pile slenderness": 0.9,
+    "settlement": 0.639,
+    "tilt": 0.431,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.388,
+    "cap one-way shear": 0.968,
+    "cap bending": 0.113
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    24.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.67,
+   "load_path_m": 1.047,
+   "peak_to_mean": 1.655,
+   "elastic_peak_to_allowable": 1.09,
+   "settlement_mm": 16.8,
+   "allowable_compression_kN": [
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.3,
+     -1.15
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     -1.2,
+     -1.25
+    ],
+    [
+     -1.3,
+     0.5
+    ],
+    [
+     0.0,
+     1.45
+    ],
+    [
+     0.05,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.1
+    ],
+    [
+     -1.6,
+     -1.65
+    ],
+    [
+     -0.8,
+     -1.65
+    ],
+    [
+     1.7,
+     -1.55
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.85
+    ],
+    [
+     -0.4,
+     1.85
+    ],
+    [
+     -1.7,
+     0.9
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2425,
+    2070
+   ],
+   "checks": {
+    "pile compression": 0.987,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 0.9,
+    "settlement": 0.673,
+    "tilt": 0.509,
+    "cap column punching": 0.849,
+    "cap pile punching": 0.512,
+    "cap one-way shear": 0.946,
+    "cap bending": 0.125
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    30.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.1,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.8,
+   "load_path_m": 0.989,
+   "peak_to_mean": 1.758,
+   "elastic_peak_to_allowable": 1.113,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1073.7,
+    1243.3,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.0,
+     -1.15
+    ],
+    [
+     -1.25,
+     0.45
+    ],
+    [
+     1.15,
+     -1.35
+    ],
+    [
+     0.0,
+     1.35
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.15,
+     -0.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.65,
+     0.05
+    ],
+    [
+     -1.4,
+     -1.55
+    ],
+    [
+     0.75,
+     -1.75
+    ],
+    [
+     1.55,
+     -1.75
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.75
+    ],
+    [
+     -0.4,
+     1.75
+    ],
+    [
+     -1.65,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2365,
+    2303
+   ],
+   "checks": {
+    "pile compression": 0.983,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.995,
+    "pile slenderness": 1.0,
+    "settlement": 0.677,
+    "tilt": 0.58,
+    "cap column punching": 0.934,
+    "cap pile punching": 0.519,
+    "cap one-way shear": 0.886,
+    "cap bending": 0.129
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.1,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.8,
+   "load_path_m": 0.99,
+   "peak_to_mean": 1.738,
+   "elastic_peak_to_allowable": 1.098,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.0,
+     -1.15
+    ],
+    [
+     -1.25,
+     0.45
+    ],
+    [
+     1.15,
+     -1.35
+    ],
+    [
+     0.0,
+     1.35
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.15,
+     -0.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.65,
+     0.05
+    ],
+    [
+     -1.4,
+     -1.55
+    ],
+    [
+     0.75,
+     -1.75
+    ],
+    [
+     1.55,
+     -1.75
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.75
+    ],
+    [
+     -0.4,
+     1.75
+    ],
+    [
+     -1.65,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2370,
+    2305
+   ],
+   "checks": {
+    "pile compression": 0.978,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.995,
+    "pile slenderness": 1.0,
+    "settlement": 0.682,
+    "tilt": 0.566,
+    "cap column punching": 0.934,
+    "cap pile punching": 0.514,
+    "cap one-way shear": 0.889,
+    "cap bending": 0.129
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.81,
+   "load_path_m": 1.254,
+   "peak_to_mean": 1.442,
+   "elastic_peak_to_allowable": 0.993,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.85
+    ],
+    [
+     1.45,
+     -0.7
+    ],
+    [
+     -1.45,
+     0.85
+    ],
+    [
+     -1.45,
+     -0.7
+    ],
+    [
+     0.05,
+     1.45
+    ],
+    [
+     -0.0,
+     -1.3
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.1
+    ],
+    [
+     -0.4,
+     -1.7
+    ],
+    [
+     0.4,
+     -1.7
+    ],
+    [
+     1.85,
+     -1.1
+    ],
+    [
+     1.9,
+     0.45
+    ],
+    [
+     1.9,
+     1.25
+    ],
+    [
+     0.45,
+     1.85
+    ],
+    [
+     -0.35,
+     1.85
+    ],
+    [
+     -1.85,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2334,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.993,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.968,
+    "pile slenderness": 0.9,
+    "settlement": 0.648,
+    "tilt": 0.471,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.364,
+    "cap one-way shear": 0.968,
+    "cap bending": 0.11
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.88,
+   "load_path_m": 1.329,
+   "peak_to_mean": 1.422,
+   "elastic_peak_to_allowable": 0.988,
+   "settlement_mm": 15.9,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     0.8
+    ],
+    [
+     1.4,
+     -0.85
+    ],
+    [
+     -1.45,
+     0.8
+    ],
+    [
+     -1.4,
+     -0.8
+    ],
+    [
+     0.05,
+     1.7
+    ],
+    [
+     0.05,
+     -1.55
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     0.4
+    ],
+    [
+     -1.8,
+     -1.2
+    ],
+    [
+     -0.35,
+     -1.95
+    ],
+    [
+     0.45,
+     -1.95
+    ],
+    [
+     1.8,
+     -1.25
+    ],
+    [
+     1.85,
+     0.4
+    ],
+    [
+     1.85,
+     1.2
+    ],
+    [
+     0.45,
+     2.1
+    ],
+    [
+     -0.35,
+     2.1
+    ],
+    [
+     -1.85,
+     1.2
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2160,
+    2330
+   ],
+   "checks": {
+    "pile compression": 1.0,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 0.9,
+    "settlement": 0.635,
+    "tilt": 0.426,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.367,
+    "cap one-way shear": 0.951,
+    "cap bending": 0.115
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 43.9,
+   "load_path_m": 1.064,
+   "peak_to_mean": 1.645,
+   "elastic_peak_to_allowable": 1.084,
+   "settlement_mm": 16.7,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.25
+    ],
+    [
+     -1.3,
+     0.55
+    ],
+    [
+     1.3,
+     -1.2
+    ],
+    [
+     0.0,
+     1.5
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.05,
+     -0.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.15
+    ],
+    [
+     -1.6,
+     -1.65
+    ],
+    [
+     -0.8,
+     -1.65
+    ],
+    [
+     1.7,
+     -1.6
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.9
+    ],
+    [
+     -0.4,
+     1.9
+    ],
+    [
+     -1.7,
+     0.95
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2372,
+    2149
+   ],
+   "checks": {
+    "pile compression": 0.992,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.956,
+    "pile slenderness": 0.9,
+    "settlement": 0.669,
+    "tilt": 0.483,
+    "cap column punching": 0.85,
+    "cap pile punching": 0.506,
+    "cap one-way shear": 0.927,
+    "cap bending": 0.123
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.11,
+   "load_path_m": 1.08,
+   "peak_to_mean": 1.62,
+   "elastic_peak_to_allowable": 1.063,
+   "settlement_mm": 16.7,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.25,
+     -1.25
+    ],
+    [
+     -1.3,
+     0.55
+    ],
+    [
+     1.3,
+     -1.2
+    ],
+    [
+     -0.0,
+     1.5
+    ],
+    [
+     1.45,
+     0.8
+    ],
+    [
+     0.05,
+     -0.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.15
+    ],
+    [
+     -1.65,
+     -1.65
+    ],
+    [
+     -0.85,
+     -1.65
+    ],
+    [
+     1.7,
+     -1.6
+    ],
+    [
+     1.85,
+     0.4
+    ],
+    [
+     1.85,
+     1.2
+    ],
+    [
+     0.4,
+     1.9
+    ],
+    [
+     -0.4,
+     1.9
+    ],
+    [
+     -1.7,
+     0.95
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2421,
+    2148
+   ],
+   "checks": {
+    "pile compression": 0.985,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.956,
+    "pile slenderness": 0.9,
+    "settlement": 0.667,
+    "tilt": 0.472,
+    "cap column punching": 0.849,
+    "cap pile punching": 0.493,
+    "cap one-way shear": 0.975,
+    "cap bending": 0.125
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.21,
+   "load_path_m": 1.278,
+   "peak_to_mean": 1.419,
+   "elastic_peak_to_allowable": 0.978,
+   "settlement_mm": 16.1,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.85
+    ],
+    [
+     1.45,
+     -0.7
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     -1.45,
+     -0.7
+    ],
+    [
+     0.1,
+     1.5
+    ],
+    [
+     0.0,
+     -1.35
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     0.45
+    ],
+    [
+     -1.85,
+     -1.1
+    ],
+    [
+     -0.4,
+     -1.75
+    ],
+    [
+     0.4,
+     -1.75
+    ],
+    [
+     1.85,
+     -1.1
+    ],
+    [
+     1.9,
+     0.45
+    ],
+    [
+     1.9,
+     1.25
+    ],
+    [
+     0.5,
+     1.9
+    ],
+    [
+     -0.3,
+     1.9
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2256,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.977,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.972,
+    "pile slenderness": 0.9,
+    "settlement": 0.645,
+    "tilt": 0.455,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.363,
+    "cap one-way shear": 0.955,
+    "cap bending": 0.106
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.25,
+   "load_path_m": 1.278,
+   "peak_to_mean": 1.408,
+   "elastic_peak_to_allowable": 0.97,
+   "settlement_mm": 16.1,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     -0.75
+    ],
+    [
+     1.45,
+     0.8
+    ],
+    [
+     -1.4,
+     -0.75
+    ],
+    [
+     -1.4,
+     0.85
+    ],
+    [
+     0.05,
+     1.55
+    ],
+    [
+     0.0,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.8,
+     -1.15
+    ],
+    [
+     -0.4,
+     -1.85
+    ],
+    [
+     0.4,
+     -1.85
+    ],
+    [
+     1.85,
+     -1.15
+    ],
+    [
+     1.85,
+     1.2
+    ],
+    [
+     0.45,
+     1.95
+    ],
+    [
+     -0.35,
+     1.95
+    ],
+    [
+     -1.8,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2250,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.98,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.968,
+    "pile slenderness": 0.9,
+    "settlement": 0.642,
+    "tilt": 0.415,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.343,
+    "cap one-way shear": 0.883,
+    "cap bending": 0.1
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.27,
+   "load_path_m": 1.052,
+   "peak_to_mean": 1.636,
+   "elastic_peak_to_allowable": 1.081,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.25
+    ],
+    [
+     -1.35,
+     0.5
+    ],
+    [
+     1.35,
+     -1.15
+    ],
+    [
+     -0.0,
+     1.4
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.05,
+     -0.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     0.1
+    ],
+    [
+     -1.6,
+     -1.65
+    ],
+    [
+     -0.8,
+     -1.65
+    ],
+    [
+     1.75,
+     -1.55
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.8
+    ],
+    [
+     -0.4,
+     1.8
+    ],
+    [
+     -1.75,
+     0.9
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2369,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.989,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.972,
+    "pile slenderness": 0.9,
+    "settlement": 0.678,
+    "tilt": 0.537,
+    "cap column punching": 0.775,
+    "cap pile punching": 0.464,
+    "cap one-way shear": 0.841,
+    "cap bending": 0.117
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.1,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.39,
+   "load_path_m": 0.987,
+   "peak_to_mean": 1.728,
+   "elastic_peak_to_allowable": 1.087,
+   "settlement_mm": 17.1,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.0,
+     -1.15
+    ],
+    [
+     -1.25,
+     0.45
+    ],
+    [
+     1.15,
+     -1.35
+    ],
+    [
+     0.0,
+     1.35
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.15,
+     -0.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.65,
+     0.05
+    ],
+    [
+     -1.4,
+     -1.55
+    ],
+    [
+     0.75,
+     -1.75
+    ],
+    [
+     1.55,
+     -1.75
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.75
+    ],
+    [
+     -0.4,
+     1.75
+    ],
+    [
+     -1.65,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2363,
+    2298
+   ],
+   "checks": {
+    "pile compression": 0.976,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.995,
+    "pile slenderness": 1.0,
+    "settlement": 0.685,
+    "tilt": 0.562,
+    "cap column punching": 0.932,
+    "cap pile punching": 0.512,
+    "cap one-way shear": 0.887,
+    "cap bending": 0.129
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.47,
+   "load_path_m": 1.179,
+   "peak_to_mean": 1.534,
+   "elastic_peak_to_allowable": 1.037,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.6,
+     -0.8
+    ],
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.5,
+     -0.65
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     1.05
+    ],
+    [
+     0.05,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.4
+    ],
+    [
+     0.45,
+     -1.4
+    ],
+    [
+     2.0,
+     -1.2
+    ],
+    [
+     2.0,
+     -0.4
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.45
+    ],
+    [
+     -0.35,
+     1.45
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2796,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.957,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 1.0,
+    "settlement": 0.654,
+    "tilt": 0.502,
+    "cap column punching": 0.664,
+    "cap pile punching": 0.36,
+    "cap one-way shear": 0.948,
+    "cap bending": 0.12
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.59,
+   "load_path_m": 1.186,
+   "peak_to_mean": 1.516,
+   "elastic_peak_to_allowable": 1.025,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.6,
+     -0.8
+    ],
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     -0.65
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     1.05
+    ],
+    [
+     0.05,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.4
+    ],
+    [
+     0.45,
+     -1.4
+    ],
+    [
+     2.0,
+     -1.2
+    ],
+    [
+     2.0,
+     -0.4
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.45
+    ],
+    [
+     -0.35,
+     1.45
+    ],
+    [
+     -1.9,
+     1.25
+    ],
+    [
+     -1.95,
+     -0.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2804,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.966,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.999,
+    "pile slenderness": 1.0,
+    "settlement": 0.654,
+    "tilt": 0.496,
+    "cap column punching": 0.663,
+    "cap pile punching": 0.35,
+    "cap one-way shear": 0.951,
+    "cap bending": 0.121
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    30.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.78,
+   "load_path_m": 1.193,
+   "peak_to_mean": 1.514,
+   "elastic_peak_to_allowable": 1.014,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1243.3,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.5,
+     0.85
+    ],
+    [
+     0.05,
+     1.05
+    ],
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     -1.5,
+     -0.65
+    ],
+    [
+     0.05,
+     -1.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.05
+    ],
+    [
+     -0.35,
+     -1.55
+    ],
+    [
+     0.45,
+     -1.55
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.45
+    ],
+    [
+     -0.35,
+     1.45
+    ],
+    [
+     -1.9,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2621,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.971,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 1.0,
+    "settlement": 0.658,
+    "tilt": 0.494,
+    "cap column punching": 0.681,
+    "cap pile punching": 0.369,
+    "cap one-way shear": 0.888,
+    "cap bending": 0.113
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.1,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 44.87,
+   "load_path_m": 0.994,
+   "peak_to_mean": 1.727,
+   "elastic_peak_to_allowable": 1.084,
+   "settlement_mm": 16.8,
+   "allowable_compression_kN": [
+    1073.7,
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.1,
+     -1.15
+    ],
+    [
+     -1.35,
+     0.45
+    ],
+    [
+     1.15,
+     -1.2
+    ],
+    [
+     -0.1,
+     1.4
+    ],
+    [
+     1.3,
+     0.75
+    ],
+    [
+     0.05,
+     -0.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     0.05
+    ],
+    [
+     -1.5,
+     -1.55
+    ],
+    [
+     0.75,
+     -1.6
+    ],
+    [
+     1.55,
+     -1.6
+    ],
+    [
+     1.7,
+     0.35
+    ],
+    [
+     1.7,
+     1.15
+    ],
+    [
+     0.3,
+     1.8
+    ],
+    [
+     -0.5,
+     1.8
+    ],
+    [
+     -1.75,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2450,
+    2185
+   ],
+   "checks": {
+    "pile compression": 0.99,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 1.0,
+    "settlement": 0.671,
+    "tilt": 0.467,
+    "cap column punching": 0.932,
+    "cap pile punching": 0.566,
+    "cap one-way shear": 0.851,
+    "cap bending": 0.133
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.1,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.05,
+   "load_path_m": 1.011,
+   "peak_to_mean": 1.668,
+   "elastic_peak_to_allowable": 1.047,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.25,
+     -1.15
+    ],
+    [
+     -1.3,
+     0.45
+    ],
+    [
+     1.2,
+     -1.25
+    ],
+    [
+     -0.05,
+     1.35
+    ],
+    [
+     1.35,
+     0.75
+    ],
+    [
+     0.1,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.05
+    ],
+    [
+     -1.65,
+     -1.55
+    ],
+    [
+     0.8,
+     -1.65
+    ],
+    [
+     1.6,
+     -1.65
+    ],
+    [
+     1.75,
+     0.35
+    ],
+    [
+     1.75,
+     1.15
+    ],
+    [
+     0.35,
+     1.75
+    ],
+    [
+     -0.45,
+     1.75
+    ],
+    [
+     -1.7,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2501,
+    2168
+   ],
+   "checks": {
+    "pile compression": 0.969,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 1.0,
+    "settlement": 0.679,
+    "tilt": 0.493,
+    "cap column punching": 0.931,
+    "cap pile punching": 0.552,
+    "cap one-way shear": 0.996,
+    "cap bending": 0.136
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.31,
+   "load_path_m": 1.039,
+   "peak_to_mean": 1.661,
+   "elastic_peak_to_allowable": 1.068,
+   "settlement_mm": 16.8,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.3,
+     -1.1
+    ],
+    [
+     1.45,
+     0.65
+    ],
+    [
+     -1.15,
+     -1.25
+    ],
+    [
+     -1.3,
+     0.5
+    ],
+    [
+     0.0,
+     1.45
+    ],
+    [
+     0.1,
+     -0.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.1
+    ],
+    [
+     -1.55,
+     -1.65
+    ],
+    [
+     -0.75,
+     -1.65
+    ],
+    [
+     1.7,
+     -1.5
+    ],
+    [
+     1.85,
+     0.25
+    ],
+    [
+     1.85,
+     1.05
+    ],
+    [
+     0.4,
+     1.85
+    ],
+    [
+     -0.4,
+     1.85
+    ],
+    [
+     -1.7,
+     0.9
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2327,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.997,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.98,
+    "pile slenderness": 1.0,
+    "settlement": 0.67,
+    "tilt": 0.486,
+    "cap column punching": 0.775,
+    "cap pile punching": 0.461,
+    "cap one-way shear": 0.857,
+    "cap bending": 0.115
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.34,
+   "load_path_m": 1.053,
+   "peak_to_mean": 1.617,
+   "elastic_peak_to_allowable": 1.04,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.25,
+     -1.2
+    ],
+    [
+     -1.35,
+     0.4
+    ],
+    [
+     1.35,
+     -1.15
+    ],
+    [
+     -0.05,
+     1.35
+    ],
+    [
+     1.45,
+     0.8
+    ],
+    [
+     0.1,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     0.0
+    ],
+    [
+     -1.65,
+     -1.6
+    ],
+    [
+     -0.85,
+     -1.6
+    ],
+    [
+     1.75,
+     -1.55
+    ],
+    [
+     1.85,
+     0.4
+    ],
+    [
+     1.85,
+     1.2
+    ],
+    [
+     0.35,
+     1.75
+    ],
+    [
+     -0.45,
+     1.75
+    ],
+    [
+     -1.75,
+     0.8
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2479,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.97,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.963,
+    "pile slenderness": 1.0,
+    "settlement": 0.674,
+    "tilt": 0.504,
+    "cap column punching": 0.774,
+    "cap pile punching": 0.472,
+    "cap one-way shear": 0.903,
+    "cap bending": 0.122
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.44,
+   "load_path_m": 1.039,
+   "peak_to_mean": 1.625,
+   "elastic_peak_to_allowable": 1.029,
+   "settlement_mm": 17.2,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.35
+    ],
+    [
+     -1.3,
+     0.4
+    ],
+    [
+     1.35,
+     -1.2
+    ],
+    [
+     -0.1,
+     1.35
+    ],
+    [
+     1.35,
+     0.8
+    ],
+    [
+     0.1,
+     -0.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.0
+    ],
+    [
+     -1.6,
+     -1.75
+    ],
+    [
+     -0.8,
+     -1.75
+    ],
+    [
+     1.75,
+     -1.6
+    ],
+    [
+     1.75,
+     1.2
+    ],
+    [
+     0.3,
+     1.75
+    ],
+    [
+     -0.5,
+     1.75
+    ],
+    [
+     -1.7,
+     0.8
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2435,
+    2100
+   ],
+   "checks": {
+    "pile compression": 0.992,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.98,
+    "pile slenderness": 1.0,
+    "settlement": 0.686,
+    "tilt": 0.537,
+    "cap column punching": 0.847,
+    "cap pile punching": 0.462,
+    "cap one-way shear": 0.936,
+    "cap bending": 0.126
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.1,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.44,
+   "load_path_m": 1.033,
+   "peak_to_mean": 1.666,
+   "elastic_peak_to_allowable": 1.045,
+   "settlement_mm": 16.7,
+   "allowable_compression_kN": [
+    1073.7,
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.05,
+     -1.2
+    ],
+    [
+     -1.35,
+     0.45
+    ],
+    [
+     1.2,
+     -1.25
+    ],
+    [
+     -0.1,
+     1.45
+    ],
+    [
+     1.4,
+     0.8
+    ],
+    [
+     0.1,
+     -0.15
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     0.05
+    ],
+    [
+     -1.45,
+     -1.6
+    ],
+    [
+     0.8,
+     -1.65
+    ],
+    [
+     1.6,
+     -1.65
+    ],
+    [
+     1.8,
+     0.4
+    ],
+    [
+     1.8,
+     1.2
+    ],
+    [
+     0.3,
+     1.85
+    ],
+    [
+     -0.5,
+     1.85
+    ],
+    [
+     -1.75,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2467,
+    2222
+   ],
+   "checks": {
+    "pile compression": 0.959,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.964,
+    "pile slenderness": 1.0,
+    "settlement": 0.667,
+    "tilt": 0.496,
+    "cap column punching": 0.932,
+    "cap pile punching": 0.542,
+    "cap one-way shear": 0.982,
+    "cap bending": 0.134
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.55,
+   "load_path_m": 1.014,
+   "peak_to_mean": 1.65,
+   "elastic_peak_to_allowable": 1.04,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.1
+    ],
+    [
+     -1.3,
+     0.45
+    ],
+    [
+     1.3,
+     -1.2
+    ],
+    [
+     0.0,
+     1.35
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.15,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.05
+    ],
+    [
+     -1.6,
+     -1.5
+    ],
+    [
+     0.9,
+     -1.6
+    ],
+    [
+     1.7,
+     -1.6
+    ],
+    [
+     1.8,
+     0.35
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.75
+    ],
+    [
+     -0.4,
+     1.75
+    ],
+    [
+     -1.7,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2473,
+    2070
+   ],
+   "checks": {
+    "pile compression": 0.942,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.985,
+    "pile slenderness": 1.0,
+    "settlement": 0.678,
+    "tilt": 0.511,
+    "cap column punching": 0.846,
+    "cap pile punching": 0.52,
+    "cap one-way shear": 0.931,
+    "cap bending": 0.128
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.67,
+   "load_path_m": 1.369,
+   "peak_to_mean": 1.398,
+   "elastic_peak_to_allowable": 0.985,
+   "settlement_mm": 16.1,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.8
+    ],
+    [
+     1.55,
+     -0.8
+    ],
+    [
+     -1.5,
+     0.8
+    ],
+    [
+     -1.55,
+     -0.85
+    ],
+    [
+     -0.05,
+     1.55
+    ],
+    [
+     0.1,
+     -1.6
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.25
+    ],
+    [
+     -0.3,
+     -2.0
+    ],
+    [
+     0.5,
+     -2.0
+    ],
+    [
+     1.95,
+     -1.2
+    ],
+    [
+     1.95,
+     -0.4
+    ],
+    [
+     1.9,
+     1.2
+    ],
+    [
+     0.35,
+     1.95
+    ],
+    [
+     -0.45,
+     1.95
+    ],
+    [
+     -1.9,
+     1.2
+    ],
+    [
+     -1.95,
+     -0.45
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.997,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.937,
+    "pile slenderness": 0.9,
+    "settlement": 0.642,
+    "tilt": 0.401,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.335,
+    "cap one-way shear": 0.873,
+    "cap bending": 0.093
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    24.0,
+    27.0,
+    27.0,
+    24.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.7,
+   "load_path_m": 1.258,
+   "peak_to_mean": 1.435,
+   "elastic_peak_to_allowable": 0.957,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5,
+    1073.7,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.4,
+     0.75
+    ],
+    [
+     -1.45,
+     0.8
+    ],
+    [
+     -0.0,
+     1.45
+    ],
+    [
+     1.45,
+     -0.8
+    ],
+    [
+     -1.5,
+     -0.8
+    ],
+    [
+     -0.05,
+     -1.35
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.2
+    ],
+    [
+     -0.45,
+     -1.75
+    ],
+    [
+     0.35,
+     -1.75
+    ],
+    [
+     1.85,
+     -1.2
+    ],
+    [
+     1.85,
+     -0.4
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.4,
+     1.85
+    ],
+    [
+     -0.4,
+     1.85
+    ],
+    [
+     -1.85,
+     1.2
+    ],
+    [
+     -1.9,
+     -0.4
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2287,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.951,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.967,
+    "pile slenderness": 1.0,
+    "settlement": 0.655,
+    "tilt": 0.406,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.376,
+    "cap one-way shear": 0.915,
+    "cap bending": 0.107
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.81,
+   "load_path_m": 1.082,
+   "peak_to_mean": 1.613,
+   "elastic_peak_to_allowable": 1.033,
+   "settlement_mm": 17.1,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.15
+    ],
+    [
+     -1.35,
+     0.45
+    ],
+    [
+     1.5,
+     -1.35
+    ],
+    [
+     -0.1,
+     1.35
+    ],
+    [
+     1.4,
+     0.75
+    ],
+    [
+     0.25,
+     -0.35
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     0.05
+    ],
+    [
+     -1.6,
+     -1.55
+    ],
+    [
+     1.1,
+     -1.75
+    ],
+    [
+     1.9,
+     -1.75
+    ],
+    [
+     1.9,
+     -0.95
+    ],
+    [
+     1.8,
+     1.15
+    ],
+    [
+     0.3,
+     1.75
+    ],
+    [
+     -0.5,
+     1.75
+    ],
+    [
+     -1.75,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2377,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.999,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.974,
+    "pile slenderness": 1.0,
+    "settlement": 0.683,
+    "tilt": 0.544,
+    "cap column punching": 0.775,
+    "cap pile punching": 0.471,
+    "cap one-way shear": 0.927,
+    "cap bending": 0.117
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.85,
+   "load_path_m": 1.086,
+   "peak_to_mean": 1.604,
+   "elastic_peak_to_allowable": 1.027,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.2,
+     -1.15
+    ],
+    [
+     -1.3,
+     0.45
+    ],
+    [
+     1.5,
+     -1.35
+    ],
+    [
+     -0.05,
+     1.4
+    ],
+    [
+     1.4,
+     0.8
+    ],
+    [
+     0.25,
+     -0.35
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.7,
+     0.05
+    ],
+    [
+     -1.6,
+     -1.55
+    ],
+    [
+     1.1,
+     -1.75
+    ],
+    [
+     1.9,
+     -1.75
+    ],
+    [
+     1.9,
+     -0.95
+    ],
+    [
+     1.8,
+     1.2
+    ],
+    [
+     0.35,
+     1.8
+    ],
+    [
+     -0.45,
+     1.8
+    ],
+    [
+     -1.7,
+     0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2324,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.981,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.956,
+    "pile slenderness": 1.0,
+    "settlement": 0.68,
+    "tilt": 0.515,
+    "cap column punching": 0.774,
+    "cap pile punching": 0.471,
+    "cap one-way shear": 0.905,
+    "cap bending": 0.114
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 45.93,
+   "load_path_m": 1.049,
+   "peak_to_mean": 1.602,
+   "elastic_peak_to_allowable": 1.024,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.25,
+     -1.2
+    ],
+    [
+     -1.35,
+     0.4
+    ],
+    [
+     1.35,
+     -1.15
+    ],
+    [
+     -0.05,
+     1.35
+    ],
+    [
+     1.45,
+     0.8
+    ],
+    [
+     0.1,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     0.0
+    ],
+    [
+     -1.65,
+     -1.6
+    ],
+    [
+     -0.85,
+     -1.6
+    ],
+    [
+     1.75,
+     -1.55
+    ],
+    [
+     1.85,
+     0.4
+    ],
+    [
+     1.85,
+     1.2
+    ],
+    [
+     0.35,
+     1.75
+    ],
+    [
+     -0.45,
+     1.75
+    ],
+    [
+     -1.75,
+     0.8
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2472,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.968,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.963,
+    "pile slenderness": 1.0,
+    "settlement": 0.678,
+    "tilt": 0.502,
+    "cap column punching": 0.772,
+    "cap pile punching": 0.471,
+    "cap one-way shear": 0.9,
+    "cap bending": 0.122
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    24.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 46.21,
+   "load_path_m": 1.137,
+   "peak_to_mean": 1.589,
+   "elastic_peak_to_allowable": 1.053,
+   "settlement_mm": 16.7,
+   "allowable_compression_kN": [
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     -1.05
+    ],
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.4,
+     -1.2
+    ],
+    [
+     -1.45,
+     0.55
+    ],
+    [
+     0.05,
+     1.4
+    ],
+    [
+     0.1,
+     -0.3
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     0.15
+    ],
+    [
+     -1.8,
+     -1.6
+    ],
+    [
+     -1.0,
+     -1.6
+    ],
+    [
+     1.95,
+     -1.45
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.8
+    ],
+    [
+     -0.35,
+     1.8
+    ],
+    [
+     -1.85,
+     0.95
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2427,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.981,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.919,
+    "pile slenderness": 0.9,
+    "settlement": 0.669,
+    "tilt": 0.517,
+    "cap column punching": 0.651,
+    "cap pile punching": 0.418,
+    "cap one-way shear": 0.924,
+    "cap bending": 0.109
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 46.44,
+   "load_path_m": 1.127,
+   "peak_to_mean": 1.597,
+   "elastic_peak_to_allowable": 1.059,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.4,
+     0.55
+    ],
+    [
+     0.0,
+     1.35
+    ],
+    [
+     1.6,
+     -1.05
+    ],
+    [
+     -1.35,
+     -1.35
+    ],
+    [
+     0.1,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.8,
+     0.15
+    ],
+    [
+     -1.75,
+     -1.75
+    ],
+    [
+     -0.95,
+     -1.75
+    ],
+    [
+     2.0,
+     -1.45
+    ],
+    [
+     2.0,
+     -0.65
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.4,
+     1.75
+    ],
+    [
+     -0.4,
+     1.75
+    ],
+    [
+     -1.8,
+     0.95
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2420,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.977,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.966,
+    "pile slenderness": 0.9,
+    "settlement": 0.678,
+    "tilt": 0.557,
+    "cap column punching": 0.652,
+    "cap pile punching": 0.418,
+    "cap one-way shear": 0.971,
+    "cap bending": 0.109
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 46.9,
+   "load_path_m": 1.449,
+   "peak_to_mean": 1.369,
+   "elastic_peak_to_allowable": 0.974,
+   "settlement_mm": 15.9,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.85
+    ],
+    [
+     1.55,
+     -0.8
+    ],
+    [
+     -1.6,
+     0.85
+    ],
+    [
+     -1.6,
+     -0.85
+    ],
+    [
+     0.05,
+     1.7
+    ],
+    [
+     0.05,
+     -1.7
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.0,
+     -1.25
+    ],
+    [
+     -0.35,
+     -2.1
+    ],
+    [
+     0.45,
+     -2.1
+    ],
+    [
+     1.95,
+     -1.2
+    ],
+    [
+     1.95,
+     1.25
+    ],
+    [
+     0.45,
+     2.1
+    ],
+    [
+     -0.35,
+     2.1
+    ],
+    [
+     -2.0,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.986,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.909,
+    "pile slenderness": 0.9,
+    "settlement": 0.635,
+    "tilt": 0.395,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.328,
+    "cap one-way shear": 0.96,
+    "cap bending": 0.091
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 46.99,
+   "load_path_m": 1.09,
+   "peak_to_mean": 1.597,
+   "elastic_peak_to_allowable": 1.014,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.45,
+     -1.05
+    ],
+    [
+     -1.35,
+     0.55
+    ],
+    [
+     1.45,
+     -1.15
+    ],
+    [
+     0.05,
+     1.25
+    ],
+    [
+     1.5,
+     0.65
+    ],
+    [
+     0.05,
+     -0.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.45
+    ],
+    [
+     1.05,
+     -1.55
+    ],
+    [
+     1.85,
+     -1.55
+    ],
+    [
+     1.9,
+     0.25
+    ],
+    [
+     1.9,
+     1.05
+    ],
+    [
+     0.45,
+     1.65
+    ],
+    [
+     -0.35,
+     1.65
+    ],
+    [
+     -1.75,
+     0.95
+    ],
+    [
+     -1.85,
+     -0.65
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2556,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.96,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.958,
+    "pile slenderness": 1.0,
+    "settlement": 0.681,
+    "tilt": 0.541,
+    "cap column punching": 0.713,
+    "cap pile punching": 0.449,
+    "cap one-way shear": 0.934,
+    "cap bending": 0.12
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 47.17,
+   "load_path_m": 1.468,
+   "peak_to_mean": 1.36,
+   "elastic_peak_to_allowable": 0.963,
+   "settlement_mm": 15.7,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.6,
+     0.85
+    ],
+    [
+     1.6,
+     -0.85
+    ],
+    [
+     -1.6,
+     0.85
+    ],
+    [
+     -1.6,
+     -0.85
+    ],
+    [
+     0.05,
+     1.7
+    ],
+    [
+     0.05,
+     -1.7
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.0,
+     -1.25
+    ],
+    [
+     -0.35,
+     -2.1
+    ],
+    [
+     0.45,
+     -2.1
+    ],
+    [
+     2.0,
+     -1.25
+    ],
+    [
+     2.0,
+     1.25
+    ],
+    [
+     0.45,
+     2.1
+    ],
+    [
+     -0.35,
+     2.1
+    ],
+    [
+     -2.0,
+     1.25
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.979,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.882,
+    "pile slenderness": 0.9,
+    "settlement": 0.629,
+    "tilt": 0.361,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.325,
+    "cap one-way shear": 0.965,
+    "cap bending": 0.091
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 47.17,
+   "load_path_m": 1.43,
+   "peak_to_mean": 1.379,
+   "elastic_peak_to_allowable": 0.98,
+   "settlement_mm": 16.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.6,
+     0.8
+    ],
+    [
+     1.65,
+     -0.8
+    ],
+    [
+     -1.6,
+     0.8
+    ],
+    [
+     -1.65,
+     -0.85
+    ],
+    [
+     -0.05,
+     1.55
+    ],
+    [
+     0.1,
+     -1.6
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.05,
+     -1.25
+    ],
+    [
+     -0.3,
+     -2.0
+    ],
+    [
+     0.5,
+     -2.0
+    ],
+    [
+     2.05,
+     -1.2
+    ],
+    [
+     2.05,
+     -0.4
+    ],
+    [
+     2.0,
+     1.2
+    ],
+    [
+     0.35,
+     1.95
+    ],
+    [
+     -0.45,
+     1.95
+    ],
+    [
+     -2.0,
+     1.2
+    ],
+    [
+     -2.05,
+     -0.45
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2430,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.985,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.937,
+    "pile slenderness": 0.9,
+    "settlement": 0.638,
+    "tilt": 0.366,
+    "cap column punching": 0.69,
+    "cap pile punching": 0.306,
+    "cap one-way shear": 0.927,
+    "cap bending": 0.091
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 47.52,
+   "load_path_m": 1.111,
+   "peak_to_mean": 1.591,
+   "elastic_peak_to_allowable": 1.028,
+   "settlement_mm": 16.9,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     0.75
+    ],
+    [
+     -1.35,
+     0.6
+    ],
+    [
+     -0.05,
+     1.4
+    ],
+    [
+     1.5,
+     -1.1
+    ],
+    [
+     -1.35,
+     -1.4
+    ],
+    [
+     0.1,
+     -0.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     -1.8
+    ],
+    [
+     -0.95,
+     -1.8
+    ],
+    [
+     1.9,
+     -1.5
+    ],
+    [
+     1.9,
+     -0.7
+    ],
+    [
+     1.85,
+     1.15
+    ],
+    [
+     0.35,
+     1.8
+    ],
+    [
+     -0.45,
+     1.8
+    ],
+    [
+     -1.75,
+     1.0
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2356,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.945,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.983,
+    "pile slenderness": 1.0,
+    "settlement": 0.675,
+    "tilt": 0.49,
+    "cap column punching": 0.708,
+    "cap pile punching": 0.433,
+    "cap one-way shear": 0.91,
+    "cap bending": 0.111
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    27.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 47.64,
+   "load_path_m": 1.247,
+   "peak_to_mean": 1.456,
+   "elastic_peak_to_allowable": 0.933,
+   "settlement_mm": 16.4,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.75
+    ],
+    [
+     1.5,
+     -0.75
+    ],
+    [
+     -1.5,
+     0.75
+    ],
+    [
+     -1.5,
+     -0.75
+    ],
+    [
+     0.1,
+     1.35
+    ],
+    [
+     0.0,
+     -1.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.15
+    ],
+    [
+     -0.4,
+     -1.65
+    ],
+    [
+     0.4,
+     -1.65
+    ],
+    [
+     1.9,
+     -1.15
+    ],
+    [
+     1.9,
+     1.15
+    ],
+    [
+     0.5,
+     1.75
+    ],
+    [
+     -0.3,
+     1.75
+    ],
+    [
+     -1.9,
+     1.15
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2359,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.911,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 1.0,
+    "settlement": 0.657,
+    "tilt": 0.397,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.361,
+    "cap one-way shear": 0.898,
+    "cap bending": 0.106
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 47.73,
+   "load_path_m": 1.457,
+   "peak_to_mean": 1.368,
+   "elastic_peak_to_allowable": 0.977,
+   "settlement_mm": 15.9,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.85
+    ],
+    [
+     1.55,
+     -0.8
+    ],
+    [
+     -1.6,
+     0.85
+    ],
+    [
+     -1.65,
+     -0.85
+    ],
+    [
+     0.05,
+     1.7
+    ],
+    [
+     0.05,
+     -1.7
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.05,
+     -1.25
+    ],
+    [
+     -0.35,
+     -2.1
+    ],
+    [
+     0.45,
+     -2.1
+    ],
+    [
+     1.95,
+     -1.2
+    ],
+    [
+     1.95,
+     1.25
+    ],
+    [
+     0.45,
+     2.1
+    ],
+    [
+     -0.35,
+     2.1
+    ],
+    [
+     -2.0,
+     1.25
+    ],
+    [
+     -2.05,
+     -0.45
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2430,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.979,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.909,
+    "pile slenderness": 0.9,
+    "settlement": 0.634,
+    "tilt": 0.379,
+    "cap column punching": 0.69,
+    "cap pile punching": 0.306,
+    "cap one-way shear": 0.872,
+    "cap bending": 0.083
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 48.3,
+   "load_path_m": 1.131,
+   "peak_to_mean": 1.586,
+   "elastic_peak_to_allowable": 1.02,
+   "settlement_mm": 17.1,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     -1.35,
+     -1.25
+    ],
+    [
+     -1.4,
+     0.4
+    ],
+    [
+     1.55,
+     -1.25
+    ],
+    [
+     -0.05,
+     1.4
+    ],
+    [
+     1.55,
+     0.85
+    ],
+    [
+     0.1,
+     -0.2
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.8,
+     0.0
+    ],
+    [
+     -1.75,
+     -1.65
+    ],
+    [
+     1.95,
+     -1.65
+    ],
+    [
+     1.95,
+     1.25
+    ],
+    [
+     0.35,
+     1.8
+    ],
+    [
+     -0.45,
+     1.8
+    ],
+    [
+     -1.8,
+     0.8
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2351,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.976,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.933,
+    "pile slenderness": 1.0,
+    "settlement": 0.682,
+    "tilt": 0.522,
+    "cap column punching": 0.651,
+    "cap pile punching": 0.429,
+    "cap one-way shear": 0.86,
+    "cap bending": 0.106
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    24.0,
+    27.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 48.38,
+   "load_path_m": 1.416,
+   "peak_to_mean": 1.395,
+   "elastic_peak_to_allowable": 0.948,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     -1.3,
+     0.9
+    ],
+    [
+     0.15,
+     1.65
+    ],
+    [
+     1.6,
+     0.9
+    ],
+    [
+     -1.45,
+     -0.75
+    ],
+    [
+     -0.2,
+     -1.75
+    ],
+    [
+     1.65,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.85,
+     -1.15
+    ],
+    [
+     -0.6,
+     -2.15
+    ],
+    [
+     0.2,
+     -2.15
+    ],
+    [
+     2.05,
+     -1.4
+    ],
+    [
+     2.05,
+     -0.6
+    ],
+    [
+     2.0,
+     1.3
+    ],
+    [
+     0.55,
+     2.05
+    ],
+    [
+     -0.25,
+     2.05
+    ],
+    [
+     -1.7,
+     1.3
+    ],
+    [
+     -1.85,
+     -0.35
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.956,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.937,
+    "pile slenderness": 0.9,
+    "settlement": 0.647,
+    "tilt": 0.411,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.326,
+    "cap one-way shear": 0.957,
+    "cap bending": 0.096
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 48.44,
+   "load_path_m": 1.121,
+   "peak_to_mean": 1.583,
+   "elastic_peak_to_allowable": 0.976,
+   "settlement_mm": 17.2,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     0.65
+    ],
+    [
+     1.7,
+     -0.95
+    ],
+    [
+     -1.35,
+     0.55
+    ],
+    [
+     -1.35,
+     -1.05
+    ],
+    [
+     0.15,
+     -0.65
+    ],
+    [
+     0.0,
+     1.25
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     -1.45
+    ],
+    [
+     -0.95,
+     -1.45
+    ],
+    [
+     2.1,
+     -1.35
+    ],
+    [
+     2.1,
+     -0.55
+    ],
+    [
+     1.85,
+     1.05
+    ],
+    [
+     0.4,
+     1.65
+    ],
+    [
+     -0.4,
+     1.65
+    ],
+    [
+     -1.75,
+     0.95
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2625,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.979,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 1.0,
+    "settlement": 0.687,
+    "tilt": 0.578,
+    "cap column punching": 0.674,
+    "cap pile punching": 0.425,
+    "cap one-way shear": 0.982,
+    "cap bending": 0.118
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    30.0,
+    30.0,
+    24.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 48.48,
+   "load_path_m": 1.144,
+   "peak_to_mean": 1.567,
+   "elastic_peak_to_allowable": 1.002,
+   "settlement_mm": 17.1,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1243.3,
+    1243.3,
+    1073.7,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.85
+    ],
+    [
+     1.55,
+     -1.3
+    ],
+    [
+     0.2,
+     -0.25
+    ],
+    [
+     0.05,
+     1.35
+    ],
+    [
+     -1.5,
+     -1.25
+    ],
+    [
+     -1.4,
+     0.35
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.9,
+     -1.65
+    ],
+    [
+     1.15,
+     -1.7
+    ],
+    [
+     1.95,
+     -1.7
+    ],
+    [
+     1.95,
+     1.25
+    ],
+    [
+     0.45,
+     1.75
+    ],
+    [
+     -0.35,
+     1.75
+    ],
+    [
+     -1.8,
+     0.75
+    ],
+    [
+     -1.9,
+     -0.85
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2404,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.933,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.949,
+    "pile slenderness": 1.0,
+    "settlement": 0.682,
+    "tilt": 0.523,
+    "cap column punching": 0.708,
+    "cap pile punching": 0.435,
+    "cap one-way shear": 0.965,
+    "cap bending": 0.113
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 48.62,
+   "load_path_m": 1.134,
+   "peak_to_mean": 1.577,
+   "elastic_peak_to_allowable": 0.965,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     0.65
+    ],
+    [
+     -1.35,
+     0.6
+    ],
+    [
+     0.05,
+     1.3
+    ],
+    [
+     1.7,
+     -0.95
+    ],
+    [
+     -1.35,
+     -1.05
+    ],
+    [
+     0.15,
+     -0.65
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     -1.45
+    ],
+    [
+     -0.95,
+     -1.45
+    ],
+    [
+     2.1,
+     -1.35
+    ],
+    [
+     2.1,
+     -0.55
+    ],
+    [
+     1.85,
+     1.05
+    ],
+    [
+     0.45,
+     1.7
+    ],
+    [
+     -0.35,
+     1.7
+    ],
+    [
+     -1.75,
+     1.0
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2568,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.96,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.972,
+    "pile slenderness": 1.0,
+    "settlement": 0.681,
+    "tilt": 0.54,
+    "cap column punching": 0.673,
+    "cap pile punching": 0.435,
+    "cap one-way shear": 0.97,
+    "cap bending": 0.115
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 48.62,
+   "load_path_m": 1.134,
+   "peak_to_mean": 1.569,
+   "elastic_peak_to_allowable": 0.965,
+   "settlement_mm": 17.0,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.45,
+     0.65
+    ],
+    [
+     -1.35,
+     0.6
+    ],
+    [
+     -0.0,
+     1.3
+    ],
+    [
+     1.7,
+     -0.95
+    ],
+    [
+     -1.35,
+     -1.05
+    ],
+    [
+     0.15,
+     -0.65
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.75,
+     -1.45
+    ],
+    [
+     -0.95,
+     -1.45
+    ],
+    [
+     2.1,
+     -1.35
+    ],
+    [
+     2.1,
+     -0.55
+    ],
+    [
+     1.85,
+     1.05
+    ],
+    [
+     0.4,
+     1.7
+    ],
+    [
+     -0.4,
+     1.7
+    ],
+    [
+     -1.75,
+     1.0
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2589,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.96,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.986,
+    "pile slenderness": 1.0,
+    "settlement": 0.681,
+    "tilt": 0.54,
+    "cap column punching": 0.673,
+    "cap pile punching": 0.432,
+    "cap one-way shear": 0.981,
+    "cap bending": 0.116
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 49.08,
+   "load_path_m": 1.69,
+   "peak_to_mean": 1.341,
+   "elastic_peak_to_allowable": 0.946,
+   "settlement_mm": 15.3,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     -1.75,
+     1.0
+    ],
+    [
+     0.15,
+     2.1
+    ],
+    [
+     1.65,
+     -0.9
+    ],
+    [
+     -1.8,
+     -1.05
+    ],
+    [
+     0.0,
+     -1.9
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.2,
+     -1.45
+    ],
+    [
+     -0.4,
+     -2.3
+    ],
+    [
+     0.4,
+     -2.3
+    ],
+    [
+     2.05,
+     -1.3
+    ],
+    [
+     2.15,
+     0.6
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.55,
+     2.5
+    ],
+    [
+     -0.25,
+     2.5
+    ],
+    [
+     -2.15,
+     1.4
+    ],
+    [
+     -2.2,
+     -0.65
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2223,
+    2586
+   ],
+   "checks": {
+    "pile compression": 0.953,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.788,
+    "pile slenderness": 0.9,
+    "settlement": 0.61,
+    "tilt": 0.337,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.372,
+    "cap one-way shear": 0.996,
+    "cap bending": 0.134
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 49.21,
+   "load_path_m": 1.546,
+   "peak_to_mean": 1.342,
+   "elastic_peak_to_allowable": 0.961,
+   "settlement_mm": 15.6,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     1.65,
+     0.9
+    ],
+    [
+     1.65,
+     -0.9
+    ],
+    [
+     -1.65,
+     0.9
+    ],
+    [
+     -1.65,
+     -0.9
+    ],
+    [
+     0.05,
+     1.8
+    ],
+    [
+     0.05,
+     -1.8
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.05,
+     -1.3
+    ],
+    [
+     -0.35,
+     -2.2
+    ],
+    [
+     0.45,
+     -2.2
+    ],
+    [
+     2.05,
+     -1.3
+    ],
+    [
+     2.05,
+     1.3
+    ],
+    [
+     0.45,
+     2.2
+    ],
+    [
+     -0.35,
+     2.2
+    ],
+    [
+     -2.05,
+     1.3
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2430,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.978,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.833,
+    "pile slenderness": 0.9,
+    "settlement": 0.624,
+    "tilt": 0.341,
+    "cap column punching": 0.69,
+    "cap pile punching": 0.311,
+    "cap one-way shear": 0.884,
+    "cap bending": 0.086
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    24.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 49.58,
+   "load_path_m": 1.675,
+   "peak_to_mean": 1.333,
+   "elastic_peak_to_allowable": 0.944,
+   "settlement_mm": 15.4,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1073.7,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     1.8,
+     -0.95
+    ],
+    [
+     -1.75,
+     1.0
+    ],
+    [
+     -1.8,
+     -0.95
+    ],
+    [
+     0.1,
+     1.85
+    ],
+    [
+     -0.05,
+     -1.95
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.2,
+     -1.35
+    ],
+    [
+     -0.45,
+     -2.35
+    ],
+    [
+     0.35,
+     -2.35
+    ],
+    [
+     2.2,
+     -1.35
+    ],
+    [
+     2.2,
+     -0.55
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.5,
+     2.25
+    ],
+    [
+     -0.3,
+     2.25
+    ],
+    [
+     -2.15,
+     1.4
+    ],
+    [
+     -2.2,
+     -0.55
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2234,
+    2301
+   ],
+   "checks": {
+    "pile compression": 0.953,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.808,
+    "pile slenderness": 0.9,
+    "settlement": 0.615,
+    "tilt": 0.301,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.354,
+    "cap one-way shear": 0.975,
+    "cap bending": 0.113
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 49.59,
+   "load_path_m": 1.732,
+   "peak_to_mean": 1.329,
+   "elastic_peak_to_allowable": 0.941,
+   "settlement_mm": 15.2,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.9,
+     0.95
+    ],
+    [
+     -1.85,
+     0.95
+    ],
+    [
+     0.15,
+     2.0
+    ],
+    [
+     1.8,
+     -0.85
+    ],
+    [
+     -2.0,
+     -1.0
+    ],
+    [
+     0.0,
+     -1.8
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.4,
+     -1.4
+    ],
+    [
+     -0.4,
+     -2.2
+    ],
+    [
+     0.4,
+     -2.2
+    ],
+    [
+     2.2,
+     -1.25
+    ],
+    [
+     2.3,
+     0.55
+    ],
+    [
+     2.3,
+     1.35
+    ],
+    [
+     0.55,
+     2.4
+    ],
+    [
+     -0.25,
+     2.4
+    ],
+    [
+     -2.25,
+     1.35
+    ],
+    [
+     -2.4,
+     -0.6
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2501,
+    2289
+   ],
+   "checks": {
+    "pile compression": 0.936,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.832,
+    "pile slenderness": 0.9,
+    "settlement": 0.608,
+    "tilt": 0.304,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.381,
+    "cap one-way shear": 0.994,
+    "cap bending": 0.129
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 49.67,
+   "load_path_m": 1.739,
+   "peak_to_mean": 1.317,
+   "elastic_peak_to_allowable": 0.933,
+   "settlement_mm": 15.2,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.9,
+     0.95
+    ],
+    [
+     -1.9,
+     0.95
+    ],
+    [
+     0.15,
+     2.0
+    ],
+    [
+     1.8,
+     -0.85
+    ],
+    [
+     -2.0,
+     -1.0
+    ],
+    [
+     0.0,
+     -1.8
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.4,
+     -1.4
+    ],
+    [
+     -0.4,
+     -2.2
+    ],
+    [
+     0.4,
+     -2.2
+    ],
+    [
+     2.2,
+     -1.25
+    ],
+    [
+     2.3,
+     0.55
+    ],
+    [
+     2.3,
+     1.35
+    ],
+    [
+     0.55,
+     2.4
+    ],
+    [
+     -0.25,
+     2.4
+    ],
+    [
+     -2.3,
+     1.35
+    ],
+    [
+     -2.4,
+     -0.6
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2523,
+    2278
+   ],
+   "checks": {
+    "pile compression": 0.939,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.832,
+    "pile slenderness": 0.9,
+    "settlement": 0.608,
+    "tilt": 0.308,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.378,
+    "cap one-way shear": 0.996,
+    "cap bending": 0.13
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    24.0,
+    27.0,
+    24.0,
+    24.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 49.76,
+   "load_path_m": 1.746,
+   "peak_to_mean": 1.317,
+   "elastic_peak_to_allowable": 0.933,
+   "settlement_mm": 15.2,
+   "allowable_compression_kN": [
+    1073.7,
+    1073.7,
+    1158.5,
+    1073.7,
+    1073.7,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.9,
+     0.95
+    ],
+    [
+     -1.95,
+     0.95
+    ],
+    [
+     0.15,
+     2.0
+    ],
+    [
+     1.8,
+     -0.85
+    ],
+    [
+     -2.0,
+     -1.0
+    ],
+    [
+     0.0,
+     -1.8
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.4,
+     -1.4
+    ],
+    [
+     -0.4,
+     -2.2
+    ],
+    [
+     0.4,
+     -2.2
+    ],
+    [
+     2.2,
+     -1.25
+    ],
+    [
+     2.3,
+     0.55
+    ],
+    [
+     2.3,
+     1.35
+    ],
+    [
+     0.55,
+     2.4
+    ],
+    [
+     -0.25,
+     2.4
+    ],
+    [
+     -2.35,
+     1.35
+    ],
+    [
+     -2.4,
+     -0.6
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2545,
+    2267
+   ],
+   "checks": {
+    "pile compression": 0.941,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.832,
+    "pile slenderness": 0.9,
+    "settlement": 0.609,
+    "tilt": 0.313,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.376,
+    "cap one-way shear": 0.999,
+    "cap bending": 0.131
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 50.75,
+   "load_path_m": 1.324,
+   "peak_to_mean": 1.408,
+   "elastic_peak_to_allowable": 0.879,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1243.3,
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.5,
+     0.75
+    ],
+    [
+     -1.5,
+     0.75
+    ],
+    [
+     0.05,
+     1.5
+    ],
+    [
+     1.55,
+     -0.8
+    ],
+    [
+     -1.55,
+     -0.75
+    ],
+    [
+     0.05,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.85
+    ],
+    [
+     0.45,
+     -1.85
+    ],
+    [
+     1.95,
+     -1.2
+    ],
+    [
+     1.95,
+     -0.4
+    ],
+    [
+     1.9,
+     1.15
+    ],
+    [
+     0.45,
+     1.9
+    ],
+    [
+     -0.35,
+     1.9
+    ],
+    [
+     -1.9,
+     1.15
+    ],
+    [
+     -1.95,
+     -0.35
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.881,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.999,
+    "pile slenderness": 1.0,
+    "settlement": 0.654,
+    "tilt": 0.347,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.333,
+    "cap one-way shear": 0.915,
+    "cap bending": 0.098
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    24.0,
+    27.0,
+    27.0,
+    24.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 50.99,
+   "load_path_m": 1.585,
+   "peak_to_mean": 1.339,
+   "elastic_peak_to_allowable": 0.926,
+   "settlement_mm": 15.7,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5,
+    1073.7
+   ],
+   "coordinates_m": [
+    [
+     -1.55,
+     0.85
+    ],
+    [
+     0.1,
+     1.8
+    ],
+    [
+     1.8,
+     1.0
+    ],
+    [
+     -1.65,
+     -0.8
+    ],
+    [
+     -0.2,
+     -1.85
+    ],
+    [
+     1.8,
+     -1.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.05,
+     -1.2
+    ],
+    [
+     -0.6,
+     -2.25
+    ],
+    [
+     0.2,
+     -2.25
+    ],
+    [
+     2.2,
+     -1.4
+    ],
+    [
+     2.2,
+     1.4
+    ],
+    [
+     0.5,
+     2.2
+    ],
+    [
+     -0.3,
+     2.2
+    ],
+    [
+     -1.95,
+     1.25
+    ],
+    [
+     -2.05,
+     -0.4
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.937,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.907,
+    "pile slenderness": 0.9,
+    "settlement": 0.63,
+    "tilt": 0.35,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.327,
+    "cap one-way shear": 0.926,
+    "cap bending": 0.096
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.0,
+   "load_path_m": 1.345,
+   "peak_to_mean": 1.404,
+   "elastic_peak_to_allowable": 0.877,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     -1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     -0.75
+    ],
+    [
+     0.05,
+     1.55
+    ],
+    [
+     0.05,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.85
+    ],
+    [
+     0.45,
+     -1.85
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.95
+    ],
+    [
+     -0.35,
+     1.95
+    ],
+    [
+     -1.95,
+     1.15
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.878,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 1.0,
+    "settlement": 0.649,
+    "tilt": 0.341,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.344,
+    "cap one-way shear": 0.961,
+    "cap bending": 0.098
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    30.0,
+    27.0,
+    27.0,
+    30.0,
+    30.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.0,
+   "load_path_m": 1.387,
+   "peak_to_mean": 1.39,
+   "elastic_peak_to_allowable": 0.893,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3,
+    1243.3,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.6,
+     0.75
+    ],
+    [
+     -1.6,
+     0.75
+    ],
+    [
+     0.05,
+     1.5
+    ],
+    [
+     1.65,
+     -0.8
+    ],
+    [
+     -1.65,
+     -0.75
+    ],
+    [
+     0.05,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.05,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.85
+    ],
+    [
+     0.45,
+     -1.85
+    ],
+    [
+     2.05,
+     -1.2
+    ],
+    [
+     2.05,
+     -0.4
+    ],
+    [
+     2.0,
+     1.15
+    ],
+    [
+     0.45,
+     1.9
+    ],
+    [
+     -0.35,
+     1.9
+    ],
+    [
+     -2.0,
+     1.15
+    ],
+    [
+     -2.05,
+     -0.35
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2430,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.945,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.999,
+    "pile slenderness": 1.0,
+    "settlement": 0.652,
+    "tilt": 0.37,
+    "cap column punching": 0.69,
+    "cap pile punching": 0.318,
+    "cap one-way shear": 0.976,
+    "cap bending": 0.096
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    30.0,
+    30.0,
+    27.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.15,
+   "load_path_m": 1.354,
+   "peak_to_mean": 1.389,
+   "elastic_peak_to_allowable": 0.869,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     -0.75
+    ],
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     -0.75
+    ],
+    [
+     -1.55,
+     0.75
+    ],
+    [
+     0.05,
+     1.6
+    ],
+    [
+     0.05,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.85
+    ],
+    [
+     0.45,
+     -1.85
+    ],
+    [
+     1.95,
+     -1.15
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     2.0
+    ],
+    [
+     -0.35,
+     2.0
+    ],
+    [
+     -1.95,
+     1.15
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.877,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 1.0,
+    "settlement": 0.647,
+    "tilt": 0.348,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.335,
+    "cap one-way shear": 0.955,
+    "cap bending": 0.097
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.3,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.21,
+   "load_path_m": 1.604,
+   "peak_to_mean": 1.339,
+   "elastic_peak_to_allowable": 0.93,
+   "settlement_mm": 15.6,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     0.95
+    ],
+    [
+     -1.65,
+     0.9
+    ],
+    [
+     0.1,
+     1.85
+    ],
+    [
+     1.75,
+     -0.95
+    ],
+    [
+     -1.7,
+     -0.85
+    ],
+    [
+     -0.1,
+     -1.85
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.1,
+     -1.25
+    ],
+    [
+     -0.5,
+     -2.25
+    ],
+    [
+     0.3,
+     -2.25
+    ],
+    [
+     2.15,
+     -1.35
+    ],
+    [
+     2.15,
+     1.35
+    ],
+    [
+     0.5,
+     2.25
+    ],
+    [
+     -0.3,
+     2.25
+    ],
+    [
+     -2.05,
+     1.3
+    ],
+    [
+     -2.1,
+     -0.45
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2340,
+    2340
+   ],
+   "checks": {
+    "pile compression": 0.946,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.857,
+    "pile slenderness": 0.9,
+    "settlement": 0.625,
+    "tilt": 0.296,
+    "cap column punching": 0.748,
+    "cap pile punching": 0.323,
+    "cap one-way shear": 0.987,
+    "cap bending": 0.093
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.34,
+   "load_path_m": 1.43,
+   "peak_to_mean": 1.376,
+   "elastic_peak_to_allowable": 0.897,
+   "settlement_mm": 16.1,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.5,
+     0.75
+    ],
+    [
+     0.05,
+     1.65
+    ],
+    [
+     1.65,
+     0.85
+    ],
+    [
+     -1.6,
+     -0.8
+    ],
+    [
+     -0.2,
+     -1.6
+    ],
+    [
+     1.65,
+     -0.8
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.0,
+     -1.2
+    ],
+    [
+     -0.6,
+     -2.0
+    ],
+    [
+     0.2,
+     -2.0
+    ],
+    [
+     2.05,
+     -1.2
+    ],
+    [
+     2.05,
+     1.25
+    ],
+    [
+     0.45,
+     2.05
+    ],
+    [
+     -0.35,
+     2.05
+    ],
+    [
+     -1.9,
+     1.15
+    ],
+    [
+     -2.0,
+     -0.4
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2430,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.906,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.966,
+    "pile slenderness": 1.0,
+    "settlement": 0.645,
+    "tilt": 0.359,
+    "cap column punching": 0.69,
+    "cap pile punching": 0.317,
+    "cap one-way shear": 0.976,
+    "cap bending": 0.092
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.4,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.68,
+   "load_path_m": 1.43,
+   "peak_to_mean": 1.389,
+   "elastic_peak_to_allowable": 0.908,
+   "settlement_mm": 16.2,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.7,
+     0.8
+    ],
+    [
+     -1.65,
+     0.75
+    ],
+    [
+     0.05,
+     1.5
+    ],
+    [
+     1.7,
+     -0.8
+    ],
+    [
+     -1.7,
+     -0.8
+    ],
+    [
+     -0.05,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.1,
+     -1.2
+    ],
+    [
+     -0.45,
+     -1.85
+    ],
+    [
+     0.35,
+     -1.85
+    ],
+    [
+     2.1,
+     -1.2
+    ],
+    [
+     2.1,
+     1.2
+    ],
+    [
+     0.45,
+     1.9
+    ],
+    [
+     -0.35,
+     1.9
+    ],
+    [
+     -2.05,
+     1.15
+    ],
+    [
+     -2.1,
+     -0.4
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2520,
+    2520
+   ],
+   "checks": {
+    "pile compression": 0.905,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.967,
+    "pile slenderness": 1.0,
+    "settlement": 0.646,
+    "tilt": 0.348,
+    "cap column punching": 0.639,
+    "cap pile punching": 0.306,
+    "cap one-way shear": 0.96,
+    "cap bending": 0.092
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 51.71,
+   "load_path_m": 1.792,
+   "peak_to_mean": 1.311,
+   "elastic_peak_to_allowable": 0.916,
+   "settlement_mm": 15.0,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     2.0,
+     1.0
+    ],
+    [
+     -1.8,
+     0.95
+    ],
+    [
+     0.15,
+     2.1
+    ],
+    [
+     2.0,
+     -1.0
+    ],
+    [
+     -1.9,
+     -0.85
+    ],
+    [
+     -0.1,
+     -1.9
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.3,
+     -1.25
+    ],
+    [
+     -0.5,
+     -2.3
+    ],
+    [
+     0.3,
+     -2.3
+    ],
+    [
+     2.4,
+     -1.4
+    ],
+    [
+     2.4,
+     1.4
+    ],
+    [
+     0.55,
+     2.5
+    ],
+    [
+     -0.25,
+     2.5
+    ],
+    [
+     -2.2,
+     1.35
+    ],
+    [
+     -2.3,
+     -0.45
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2477,
+    2341
+   ],
+   "checks": {
+    "pile compression": 0.908,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.832,
+    "pile slenderness": 0.9,
+    "settlement": 0.599,
+    "tilt": 0.267,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.365,
+    "cap one-way shear": 0.993,
+    "cap bending": 0.128
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    30.0,
+    30.0,
+    30.0,
+    27.0,
+    30.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.35,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 51.75,
+   "load_path_m": 1.353,
+   "peak_to_mean": 1.401,
+   "elastic_peak_to_allowable": 0.872,
+   "settlement_mm": 16.3,
+   "allowable_compression_kN": [
+    1243.3,
+    1243.3,
+    1243.3,
+    1158.5,
+    1243.3,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.55,
+     0.75
+    ],
+    [
+     1.6,
+     -0.75
+    ],
+    [
+     -1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     -0.75
+    ],
+    [
+     0.05,
+     1.55
+    ],
+    [
+     0.05,
+     -1.45
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -1.95,
+     -1.15
+    ],
+    [
+     -0.35,
+     -1.85
+    ],
+    [
+     0.45,
+     -1.85
+    ],
+    [
+     2.0,
+     -1.15
+    ],
+    [
+     2.0,
+     -0.35
+    ],
+    [
+     1.95,
+     1.15
+    ],
+    [
+     0.45,
+     1.95
+    ],
+    [
+     -0.35,
+     1.95
+    ],
+    [
+     -1.95,
+     1.15
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2430,
+    2430
+   ],
+   "checks": {
+    "pile compression": 0.877,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 1.0,
+    "pile slenderness": 1.0,
+    "settlement": 0.651,
+    "tilt": 0.34,
+    "cap column punching": 0.69,
+    "cap pile punching": 0.321,
+    "cap one-way shear": 0.861,
+    "cap bending": 0.091
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    24.0,
+    27.0,
+    27.0,
+    24.0,
+    27.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 52.14,
+   "load_path_m": 1.822,
+   "peak_to_mean": 1.307,
+   "elastic_peak_to_allowable": 0.912,
+   "settlement_mm": 14.9,
+   "allowable_compression_kN": [
+    1073.7,
+    1158.5,
+    1158.5,
+    1073.7,
+    1158.5,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     2.05,
+     1.0
+    ],
+    [
+     -1.85,
+     0.95
+    ],
+    [
+     0.2,
+     2.1
+    ],
+    [
+     2.05,
+     -1.0
+    ],
+    [
+     -1.95,
+     -0.85
+    ],
+    [
+     -0.1,
+     -1.9
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.35,
+     -1.25
+    ],
+    [
+     -0.5,
+     -2.3
+    ],
+    [
+     0.3,
+     -2.3
+    ],
+    [
+     2.45,
+     -1.4
+    ],
+    [
+     2.45,
+     1.4
+    ],
+    [
+     0.6,
+     2.5
+    ],
+    [
+     -0.2,
+     2.5
+    ],
+    [
+     -2.25,
+     1.35
+    ],
+    [
+     -2.35,
+     -0.45
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2519,
+    2290
+   ],
+   "checks": {
+    "pile compression": 0.91,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.832,
+    "pile slenderness": 0.9,
+    "settlement": 0.597,
+    "tilt": 0.259,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.376,
+    "cap one-way shear": 0.989,
+    "cap bending": 0.13
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 52.61,
+   "load_path_m": 1.689,
+   "peak_to_mean": 1.331,
+   "elastic_peak_to_allowable": 0.873,
+   "settlement_mm": 15.5,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     -1.75,
+     1.0
+    ],
+    [
+     0.15,
+     2.1
+    ],
+    [
+     1.65,
+     -0.9
+    ],
+    [
+     -1.8,
+     -1.05
+    ],
+    [
+     0.0,
+     -1.9
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.2,
+     -1.45
+    ],
+    [
+     -0.4,
+     -2.3
+    ],
+    [
+     0.4,
+     -2.3
+    ],
+    [
+     2.05,
+     -1.3
+    ],
+    [
+     2.15,
+     0.6
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.55,
+     2.5
+    ],
+    [
+     -0.25,
+     2.5
+    ],
+    [
+     -2.15,
+     1.4
+    ],
+    [
+     -2.2,
+     -0.65
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2231,
+    2579
+   ],
+   "checks": {
+    "pile compression": 0.887,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.788,
+    "pile slenderness": 1.0,
+    "settlement": 0.62,
+    "tilt": 0.309,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.374,
+    "cap one-way shear": 1.0,
+    "cap bending": 0.133
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 52.74,
+   "load_path_m": 1.651,
+   "peak_to_mean": 1.336,
+   "elastic_peak_to_allowable": 0.877,
+   "settlement_mm": 15.4,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     -1.7,
+     0.9
+    ],
+    [
+     0.1,
+     2.0
+    ],
+    [
+     1.75,
+     -0.95
+    ],
+    [
+     -1.75,
+     -0.9
+    ],
+    [
+     -0.1,
+     -1.85
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.15,
+     -1.3
+    ],
+    [
+     -0.5,
+     -2.25
+    ],
+    [
+     0.3,
+     -2.25
+    ],
+    [
+     2.15,
+     -1.35
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.5,
+     2.4
+    ],
+    [
+     -0.3,
+     2.4
+    ],
+    [
+     -2.1,
+     1.3
+    ],
+    [
+     -2.15,
+     -0.5
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2199,
+    2356
+   ],
+   "checks": {
+    "pile compression": 0.889,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.833,
+    "pile slenderness": 1.0,
+    "settlement": 0.616,
+    "tilt": 0.29,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.355,
+    "cap one-way shear": 0.992,
+    "cap bending": 0.116
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 52.79,
+   "load_path_m": 1.655,
+   "peak_to_mean": 1.336,
+   "elastic_peak_to_allowable": 0.877,
+   "settlement_mm": 15.4,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     -1.7,
+     0.9
+    ],
+    [
+     0.1,
+     2.0
+    ],
+    [
+     1.75,
+     -0.95
+    ],
+    [
+     -1.75,
+     -0.95
+    ],
+    [
+     -0.1,
+     -1.85
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.15,
+     -1.35
+    ],
+    [
+     -0.5,
+     -2.25
+    ],
+    [
+     0.3,
+     -2.25
+    ],
+    [
+     2.15,
+     -1.35
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.5,
+     2.4
+    ],
+    [
+     -0.3,
+     2.4
+    ],
+    [
+     -2.1,
+     1.3
+    ],
+    [
+     -2.15,
+     -0.55
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2199,
+    2367
+   ],
+   "checks": {
+    "pile compression": 0.893,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.811,
+    "pile slenderness": 1.0,
+    "settlement": 0.616,
+    "tilt": 0.286,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.354,
+    "cap one-way shear": 0.986,
+    "cap bending": 0.116
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 52.95,
+   "load_path_m": 1.663,
+   "peak_to_mean": 1.333,
+   "elastic_peak_to_allowable": 0.875,
+   "settlement_mm": 15.6,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     -1.7,
+     0.9
+    ],
+    [
+     0.05,
+     1.95
+    ],
+    [
+     1.75,
+     -0.95
+    ],
+    [
+     -1.75,
+     -0.95
+    ],
+    [
+     -0.05,
+     -1.95
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.15,
+     -1.35
+    ],
+    [
+     -0.45,
+     -2.35
+    ],
+    [
+     0.35,
+     -2.35
+    ],
+    [
+     2.15,
+     -1.35
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.45,
+     2.35
+    ],
+    [
+     -0.35,
+     2.35
+    ],
+    [
+     -2.1,
+     1.3
+    ],
+    [
+     -2.15,
+     -0.55
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2175,
+    2355
+   ],
+   "checks": {
+    "pile compression": 0.899,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.811,
+    "pile slenderness": 1.0,
+    "settlement": 0.622,
+    "tilt": 0.288,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.358,
+    "cap one-way shear": 0.98,
+    "cap bending": 0.116
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 52.96,
+   "load_path_m": 1.715,
+   "peak_to_mean": 1.325,
+   "elastic_peak_to_allowable": 0.87,
+   "settlement_mm": 15.2,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.8,
+     1.15
+    ],
+    [
+     -1.65,
+     0.95
+    ],
+    [
+     0.15,
+     2.2
+    ],
+    [
+     1.7,
+     -0.95
+    ],
+    [
+     -1.65,
+     -1.05
+    ],
+    [
+     -0.1,
+     -2.0
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.05,
+     -1.45
+    ],
+    [
+     -0.5,
+     -2.4
+    ],
+    [
+     0.3,
+     -2.4
+    ],
+    [
+     2.1,
+     -1.35
+    ],
+    [
+     2.2,
+     0.75
+    ],
+    [
+     2.2,
+     1.55
+    ],
+    [
+     0.55,
+     2.6
+    ],
+    [
+     -0.25,
+     2.6
+    ],
+    [
+     -2.05,
+     1.35
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2117,
+    2753
+   ],
+   "checks": {
+    "pile compression": 0.894,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.825,
+    "pile slenderness": 1.0,
+    "settlement": 0.609,
+    "tilt": 0.277,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.367,
+    "cap one-way shear": 0.996,
+    "cap bending": 0.142
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 53.09,
+   "load_path_m": 1.671,
+   "peak_to_mean": 1.329,
+   "elastic_peak_to_allowable": 0.873,
+   "settlement_mm": 15.5,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.75,
+     1.0
+    ],
+    [
+     -1.7,
+     0.9
+    ],
+    [
+     0.05,
+     1.95
+    ],
+    [
+     1.8,
+     -0.95
+    ],
+    [
+     -1.75,
+     -0.95
+    ],
+    [
+     -0.05,
+     -1.95
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.15,
+     -1.35
+    ],
+    [
+     -0.45,
+     -2.35
+    ],
+    [
+     0.35,
+     -2.35
+    ],
+    [
+     2.2,
+     -1.35
+    ],
+    [
+     2.2,
+     -0.55
+    ],
+    [
+     2.15,
+     1.4
+    ],
+    [
+     0.45,
+     2.35
+    ],
+    [
+     -0.35,
+     2.35
+    ],
+    [
+     -2.1,
+     1.3
+    ],
+    [
+     -2.15,
+     -0.55
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2196,
+    2338
+   ],
+   "checks": {
+    "pile compression": 0.887,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.811,
+    "pile slenderness": 1.0,
+    "settlement": 0.622,
+    "tilt": 0.274,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.355,
+    "cap one-way shear": 0.982,
+    "cap bending": 0.115
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 53.38,
+   "load_path_m": 1.66,
+   "peak_to_mean": 1.331,
+   "elastic_peak_to_allowable": 0.877,
+   "settlement_mm": 15.6,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.9,
+     0.9
+    ],
+    [
+     -1.8,
+     0.8
+    ],
+    [
+     0.15,
+     1.8
+    ],
+    [
+     1.9,
+     -0.9
+    ],
+    [
+     -1.9,
+     -0.9
+    ],
+    [
+     -0.25,
+     -1.7
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.3,
+     -1.3
+    ],
+    [
+     -0.65,
+     -2.1
+    ],
+    [
+     0.15,
+     -2.1
+    ],
+    [
+     2.3,
+     -1.3
+    ],
+    [
+     2.3,
+     1.3
+    ],
+    [
+     0.55,
+     2.2
+    ],
+    [
+     -0.25,
+     2.2
+    ],
+    [
+     -2.2,
+     1.2
+    ],
+    [
+     -2.3,
+     -0.5
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2486,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.885,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.881,
+    "pile slenderness": 1.0,
+    "settlement": 0.624,
+    "tilt": 0.272,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.333,
+    "cap one-way shear": 0.991,
+    "cap bending": 0.117
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.25,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 53.44,
+   "load_path_m": 1.645,
+   "peak_to_mean": 1.329,
+   "elastic_peak_to_allowable": 0.875,
+   "settlement_mm": 15.6,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.65,
+     0.9
+    ],
+    [
+     0.05,
+     1.9
+    ],
+    [
+     1.8,
+     1.0
+    ],
+    [
+     -1.75,
+     -0.95
+    ],
+    [
+     -0.2,
+     -1.85
+    ],
+    [
+     1.8,
+     -0.95
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.15,
+     -1.35
+    ],
+    [
+     -0.6,
+     -2.25
+    ],
+    [
+     0.2,
+     -2.25
+    ],
+    [
+     2.2,
+     -1.35
+    ],
+    [
+     2.2,
+     1.4
+    ],
+    [
+     0.45,
+     2.3
+    ],
+    [
+     -0.35,
+     2.3
+    ],
+    [
+     -2.05,
+     1.3
+    ],
+    [
+     -2.15,
+     -0.55
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2250,
+    2250
+   ],
+   "checks": {
+    "pile compression": 0.894,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.837,
+    "pile slenderness": 1.0,
+    "settlement": 0.625,
+    "tilt": 0.304,
+    "cap column punching": 0.813,
+    "cap pile punching": 0.34,
+    "cap one-way shear": 0.972,
+    "cap bending": 0.105
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0
+   ],
+   "cap_thickness_m": 1.2,
+   "cap_thickness_set_by": "one-way shear",
+   "concrete_volume_m3": 53.52,
+   "load_path_m": 1.707,
+   "peak_to_mean": 1.315,
+   "elastic_peak_to_allowable": 0.867,
+   "settlement_mm": 15.3,
+   "allowable_compression_kN": [
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3
+   ],
+   "coordinates_m": [
+    [
+     1.95,
+     0.95
+    ],
+    [
+     -1.8,
+     0.9
+    ],
+    [
+     0.15,
+     1.95
+    ],
+    [
+     1.85,
+     -0.95
+    ],
+    [
+     -1.85,
+     -0.9
+    ],
+    [
+     -0.1,
+     -1.8
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.25,
+     -1.3
+    ],
+    [
+     -0.5,
+     -2.2
+    ],
+    [
+     0.3,
+     -2.2
+    ],
+    [
+     2.25,
+     -1.35
+    ],
+    [
+     2.35,
+     0.55
+    ],
+    [
+     2.35,
+     1.35
+    ],
+    [
+     0.55,
+     2.35
+    ],
+    [
+     -0.25,
+     2.35
+    ],
+    [
+     -2.2,
+     1.3
+    ],
+    [
+     -2.25,
+     -0.5
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2394,
+    2160
+   ],
+   "checks": {
+    "pile compression": 0.882,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.833,
+    "pile slenderness": 1.0,
+    "settlement": 0.613,
+    "tilt": 0.259,
+    "cap column punching": 0.887,
+    "cap pile punching": 0.359,
+    "cap one-way shear": 0.992,
+    "cap bending": 0.118
+   }
+  },
+  {
+   "piles": 6,
+   "diameter_m": 0.5,
+   "lengths_m": [
+    27.0,
+    30.0,
+    27.0,
+    27.0,
+    30.0,
+    27.0
+   ],
+   "cap_thickness_m": 1.15,
+   "cap_thickness_set_by": "column punching",
+   "concrete_volume_m3": 54.13,
+   "load_path_m": 1.789,
+   "peak_to_mean": 1.312,
+   "elastic_peak_to_allowable": 0.867,
+   "settlement_mm": 15.3,
+   "allowable_compression_kN": [
+    1158.5,
+    1243.3,
+    1158.5,
+    1158.5,
+    1243.3,
+    1158.5
+   ],
+   "coordinates_m": [
+    [
+     -1.7,
+     1.0
+    ],
+    [
+     0.05,
+     2.15
+    ],
+    [
+     1.85,
+     1.1
+    ],
+    [
+     -1.8,
+     -1.05
+    ],
+    [
+     -0.2,
+     -2.1
+    ],
+    [
+     1.85,
+     -1.05
+    ]
+   ],
+   "cap_outline_m": [
+    [
+     -2.2,
+     -1.45
+    ],
+    [
+     -0.6,
+     -2.5
+    ],
+    [
+     0.2,
+     -2.5
+    ],
+    [
+     2.25,
+     -1.45
+    ],
+    [
+     2.25,
+     1.5
+    ],
+    [
+     0.45,
+     2.55
+    ],
+    [
+     -0.35,
+     2.55
+    ],
+    [
+     -2.1,
+     1.4
+    ],
+    [
+     -2.2,
+     -0.65
+    ]
+   ],
+   "cap_steel_mm2_per_m": [
+    2272,
+    2652
+   ],
+   "checks": {
+    "pile compression": 0.889,
+    "pile tension": 0.0,
+    "block failure": 0.0,
+    "pile spacing": 0.784,
+    "pile slenderness": 1.0,
+    "settlement": 0.611,
+    "tilt": 0.283,
+    "cap column punching": 0.971,
+    "cap pile punching": 0.381,
+    "cap one-way shear": 0.937,
+    "cap bending": 0.137
+   }
+  }
+ ]
+}
