@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .design import Check, Problem
+from .design import Check, Problem, Result
 
 COLORS = {"clay": "#b9c4cf", "sand": "#d9c9a8", "cap": "#c9c7c0", "column": "#8a8984"}
 Face = tuple[np.ndarray, str]
@@ -54,72 +54,116 @@ def _shade(points: np.ndarray, color: str, light=np.array([0.45, -0.75, 0.5])) -
     return tuple(np.clip(np.array(to_rgb(color)) * k, 0, 1))
 
 
-def plot_3d(c: Check, problem: Problem, path: str | Path) -> Path:
-    """True-scale view of the whole foundation beside a close view of the cap, with dimensions."""
+def _scene(ax, c: Check, problem: Problem, shade: dict[float, str], near: bool, w: float, z0: float, z1: float,
+           azim: float = -58.0, label: str = "L") -> None:
+    """Draw the foundation in a box of half-width ``w`` between levels ``z0`` and ``z1``.
+
+    The soil stands on the two back walls, so ``azim`` must stay between -90 and 0 degrees.
+    """
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-    from .plotting import BLUE, INK, _save, length_colors, plt
+    from .plotting import BLUE, INK, ORANGE
 
-    shade = {f"L{v:g}": color for v, color in length_colors(c).items()}
-    varied = len(shade) > 1
+    colors = {**COLORS, **{f"L{v:g}": color for v, color in shade.items()}}
     parts = geometry(c, problem)
-    half = np.abs(c.cap.polygon).max()
+
+    def add(faces, **kw):
+        ax.add_collection3d(Poly3DCollection([p for p, _ in faces], facecolors=[_shade(p, colors[k]) for p, k in faces], **kw))
+
+    def dimension(at, z, text, color):
+        ax.plot([at[0]] * 2, [at[1]] * 2, z, color=color, lw=1.6, marker="_", ms=9, mew=1.6, zorder=20, clip_on=False)
+        ax.text(at[0], at[1], sum(z) / 2, f"  {text}", color=color, fontsize=11, ha="left", va="center", zorder=21)
+
+    top = 0.0
+    for layer in problem.soil.layers:
+        lo, hi = max(-(top + layer.thickness), z0), -top
+        top += layer.thickness
+        if hi <= z0:
+            break
+        walls = [np.array([[-w, w, lo], [w, w, lo], [w, w, hi], [-w, w, hi]]),
+                 np.array([[-w, -w, lo], [-w, w, lo], [-w, w, hi], [-w, -w, hi]])]
+        ax.add_collection3d(Poly3DCollection(walls, facecolors=COLORS[layer.kind], edgecolors="white", lw=0.8, alpha=0.5, zorder=0))
+        if not near and hi - lo > 1.5:
+            ax.text(-w, -w, (lo + hi) / 2, f"{layer.kind}, N = {layer.N:g} ", fontsize=8.5, ha="right", va="center", color=INK)
+    for box in problem.settings.keepout:                      # no piles here at any depth
+        x0, y0, x1, y1 = np.clip(box, -w, w)
+        if x1 > x0 and y1 > y0:
+            outline = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
+            faces = [p for p, _ in prism(outline, z0, 0.0, "cap")]
+            ax.add_collection3d(Poly3DCollection(faces, facecolors=ORANGE, edgecolors=ORANGE, lw=0.8, alpha=0.16, zorder=1))
+    if near:                                                  # short pile heads only
+        t = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+        circle = c.D / 2 * np.column_stack([np.cos(t), np.sin(t)])
+        parts["pile"] = [f for xy, v in zip(c.layout.xy, c.lengths) for f in prism(xy + circle, max(z0, -v), 0.0, f"L{v:g}")]
+    add(parts["pile"], zorder=2)
+    add(parts["cap"], edgecolors=INK, lw=0.9, alpha=0.62 if near else 0.9, zorder=5)
+    add(parts["column"], edgecolors=INK, lw=0.7, zorder=8)
+    a = np.radians(azim)
+    right = np.array([-np.sin(a), np.cos(a)])                 # on the screen
+    at = c.cap.polygon[np.argmax(c.cap.polygon @ right)] + (0.15 if near else 0.5) * right
+    dimension(at, [0, c.cap.h], f"h = {c.cap.h:.2f} m", INK)
+    if not near:
+        dimension(at, [0, -c.L], f"{label} = {c.L:g} m", BLUE)
+    ax.computed_zorder = False                                # soil behind, then piles, cap and column
+    ax.patch.set_visible(False)
+    ax.view_init(elev=20 if near else 16, azim=azim)
+    ax.set_proj_type("ortho")
+    ax.set(xlim=(-w, w), ylim=(-w, w), zlim=(z0, z1))
+    ax.set_box_aspect((2 * w, 2 * w, z1 - z0), zoom=1.2)
+    ax.set_axis_off()
+    for artist in ax.collections:
+        artist.set_clip_on(False)
+
+
+def _boxes(checks: list[Check], problem: Problem) -> list[tuple[bool, float, float, float]]:
+    """Arguments near, w, z0, z1 of the whole view and the close view that fit every given design."""
+    half = max(np.abs(c.cap.polygon).max() for c in checks)
+    L, D, h = (max(f(c) for c in checks) for f in (lambda c: c.L, lambda c: c.D, lambda c: c.cap.h))
+    return [(False, max(1.5 * half, 0.16 * L), -min(problem.soil.depth, L + 4 * D), h + 1.2),
+            (True, 1.25 * half, -max(2.5, 4 * D), h + 1.2)]
+
+
+def plot_3d(c: Check, problem: Problem, path: str | Path) -> Path:
+    """True-scale view of the whole foundation beside a close view of the cap, with dimensions."""
+    from .plotting import _save, length_colors, plt
+
+    shade = length_colors(c)
     fig = plt.figure(figsize=(11, 7.2))
     views = [fig.add_axes([0.0, 0.0, 0.46, 0.92], projection="3d"), fig.add_axes([0.45, 0.04, 0.55, 0.84], projection="3d")]
-
-    def add(ax, faces, **kw):
-        ax.add_collection3d(Poly3DCollection([p for p, _ in faces], facecolors=[_shade(p, {**COLORS, **shade}[k]) for p, k in faces], **kw))
-
-    def dimension(ax, a, b, text, offset, color):
-        a, b = np.array(a, float), np.array(b, float)
-        ax.plot(*np.array([a, b]).T, color=color, lw=1.6, marker="_", ms=9, mew=1.6, zorder=20, clip_on=False)
-        ax.text(*((a + b) / 2 + offset), text, color=color, fontsize=11, ha="left", va="center", zorder=21)
-
-    low = -min(problem.soil.depth, c.L + 4 * c.D)
-    wall = max(half * 1.5, 0.16 * c.L)
-    bottom = -max(2.5, 4 * c.D)
-    for ax, z0, near in ((views[0], low, False), (views[1], bottom, True)):
-        w = half * 1.25 if near else wall
-        top = 0.0
-        for layer in problem.soil.layers:                     # soil on the two back walls
-            lo, hi = max(-(top + layer.thickness), z0), -top
-            top += layer.thickness
-            if hi <= z0:
-                break
-            walls = [np.array([[-w, w, lo], [w, w, lo], [w, w, hi], [-w, w, hi]]),
-                     np.array([[-w, -w, lo], [-w, w, lo], [-w, w, hi], [-w, -w, hi]])]
-            ax.add_collection3d(Poly3DCollection(walls, facecolors=COLORS[layer.kind], edgecolors="white", lw=0.8, alpha=0.5, zorder=0))
-            if not near and hi - lo > 1.5:
-                ax.text(-w, -w, (lo + hi) / 2, f"{layer.kind}, N = {layer.N:g} ", fontsize=8.5, ha="right", va="center", color=INK)
-        piles = parts["pile"]
-        if near:
-            cut = [xy + (np.array([[np.cos(t), np.sin(t)] for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)]) * c.D / 2)
-                   for xy in c.layout.xy]
-            piles = [f for o, v in zip(cut, c.lengths) for f in prism(o, max(bottom, -v), 0.0, f"L{v:g}")]
-        add(ax, piles, zorder=2)
-        add(ax, parts["cap"], edgecolors=INK, lw=0.9, alpha=0.62 if near else 0.9, zorder=5)
-        add(ax, parts["column"], edgecolors=INK, lw=0.7, zorder=8)
-        ax.view_init(elev=16 if not near else 20, azim=-58)
-        ax.set_proj_type("ortho")
-        height = c.cap.h + 1.2
-        ax.set(xlim=(-w, w), ylim=(-w, w), zlim=(z0, height))
-        ax.set_box_aspect((2 * w, 2 * w, height - z0), zoom=1.2)
-        ax.set_axis_off()
-        for artist in ax.collections:
-            artist.set_clip_on(False)
-    p = c.cap.polygon
-    corner = p[np.argmax(p @ np.array([0.85, 0.53]))]         # on the right-hand outline of the view
-    gap = np.array([0.85, 0.53])
-    dimension(views[0], [*(corner + 0.5 * gap), 0], [*(corner + 0.5 * gap), -c.L], f"  {'longest ' if varied else ''}L = {c.L:g} m", np.array([*(0.1 * gap), 0]), BLUE)
-    dimension(views[0], [*(corner + 0.5 * gap), 0], [*(corner + 0.5 * gap), c.cap.h], f"  h = {c.cap.h:.2f} m", np.array([*(0.1 * gap), 0]), INK)
-    dimension(views[1], [*(corner + 0.15 * gap), 0], [*(corner + 0.15 * gap), c.cap.h], f"  h = {c.cap.h:.2f} m", np.zeros(3), INK)
+    for ax, box in zip(views, _boxes([c], problem)):
+        _scene(ax, c, problem, shade, *box, label="max L" if len(shade) > 1 else "L")
     fig.text(0.23, 0.95, "Whole foundation, true scale", ha="center", fontsize=12)
     fig.text(0.72, 0.95, f"Pile cap: {c.n} piles, D = {c.D:g} m", ha="center", fontsize=12)
     fig.text(0.72, 0.905, f"thickness set by {c.cap.governing}", ha="center", fontsize=9.5, color="#5c5b57")
-    if varied:
-        for i, (v, color) in enumerate(length_colors(c).items()):
+    if len(shade) > 1:
+        for i, (v, color) in enumerate(shade.items()):
             fig.text(0.72, 0.075 - 0.028 * i, f"L = {v:g} m, {np.sum(c.lengths == v)} piles", color=color, ha="center", fontsize=11)
     return _save(fig, path)
+
+
+def animate_3d(result: Result, path: str | Path, frames: int = 42, hold: int = 20) -> Path:
+    """GIF of the search in 3D: whole foundation, cap and front, with a slowly swinging view."""
+    from .plotting import front_panel, length_colors, plt, save_gif, snapshots
+
+    p, shots = result.problem, snapshots(result, frames)
+    checks = [c for *_, c in shots]
+    shade, boxes, total = length_colors(*checks), _boxes(checks, p), len(shots) + hold
+    fig = plt.figure(figsize=(12, 5.2))
+    views = [fig.add_axes([0.03, 0.0, 0.27, 0.9], projection="3d"), fig.add_axes([0.28, 0.0, 0.37, 0.84], projection="3d")]
+    front = front_panel(fig.add_axes([0.71, 0.14, 0.27, 0.72]), result, shots)
+    title = [fig.text(0.47, 0.935, "", ha="center", fontsize=12), fig.text(0.47, 0.885, "", ha="center", fontsize=10.5)]
+
+    def draw(i):
+        g, F, c = shots[min(i, len(shots) - 1)]
+        azim = -50 - 25 * np.cos(2 * np.pi * i / total)        # starts and ends at the same angle, so the GIF loops
+        for ax, box in zip(views, boxes):
+            ax.clear()
+            _scene(ax, c, p, shade, *box, azim=azim, label="max L" if np.ptp(c.lengths) else "L")
+        title[0].set_text(f"{c.n} piles, D = {c.D:g} m, L = {c.length_text} m")
+        title[1].set_text(f"cap {c.cap.h:.2f} m thick, concrete {c.objectives[0]:.1f} m$^3$")
+        front(g, F, c)
+
+    return save_gif(fig, draw, total, path, dpi=80)
 
 
 _PAGE = """<!DOCTYPE html>

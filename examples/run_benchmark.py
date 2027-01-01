@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from pilegroup import nsga2, plotting as pl                       # noqa: E402
 from pilegroup.design import Layout                               # noqa: E402
 from pilegroup.report import as_dict, load_project, write         # noqa: E402
-from pilegroup.view3d import plot_3d, write_html                  # noqa: E402
+from pilegroup.view3d import animate_3d, plot_3d, write_html      # noqa: E402
 
 ASSETS = ROOT / "assets"
 
@@ -37,6 +37,8 @@ def example(name: str) -> dict:
         pl.plot_pareto(r, ASSETS / "pareto.png")
     elif name == "blocked_area":
         pl.animate(r, ASSETS / "evolution.gif")
+    if name != "building_column":
+        animate_3d(r, ASSETS / f"{name}_3d.gif")
     return {"grid": as_dict(r.grid), "recommended": as_dict(r.recommended), "lightest": as_dict(r.lightest)}
 
 

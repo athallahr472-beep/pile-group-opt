@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--population", type=int)
     ap.add_argument("--seed", type=int)
     ap.add_argument("--out", default="output")
+    ap.add_argument("--gif", action="store_true", help="also save a 3D animation of the search")
     ap.add_argument("--no-plots", action="store_true")
     a = ap.parse_args(argv)
 
@@ -64,10 +65,12 @@ def main(argv: list[str] | None = None) -> int:
     report, out = write(result, a.out), Path(a.out)
     if not a.no_plots:
         from . import plotting as pl
-        from .view3d import plot_3d, write_html
+        from .view3d import animate_3d, plot_3d, write_html
         pl.plot_drawing(result.recommended, problem, out / "drawing_2d.png")
         plot_3d(result.recommended, problem, out / "foundation_3d.png")
         write_html(result.recommended, problem, out / "foundation_3d.html")
+        if a.gif:
+            animate_3d(result, out / "search_3d.gif")
         pl.plot_soil(problem.soil, problem.diameters, problem.lengths, problem.pile, out / "soil.png")
         pl.plot_field(result, out / "field.png")
         pl.plot_pareto(result, out / "pareto.png")

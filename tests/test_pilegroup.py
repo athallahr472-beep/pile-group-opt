@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import scipy.sparse as sp
+from PIL import Image
 from scipy.sparse.linalg import spsolve
 
 from pilegroup import CapRules, Layer, LoadCase, PileType, Problem, Settings, SoilProfile
@@ -16,7 +17,7 @@ from pilegroup.plotting import plot_drawing
 from pilegroup.report import load_project, write
 from pilegroup.soil import block_capacity, head_stiffness, pile_capacity
 from pilegroup.topology import optimize_field, place_piles, plate_matrix
-from pilegroup.view3d import geometry, plot_3d, volume, write_html
+from pilegroup.view3d import animate_3d, geometry, plot_3d, volume, write_html
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 GRID9 = np.array([[x, y] for x in (-1.5, 0, 1.5) for y in (-1.5, 0, 1.5)])
@@ -217,6 +218,8 @@ class DesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertGreater(plot_drawing(c, self.problem, Path(tmp) / "b.png").stat().st_size, 10000)
             self.assertGreater(plot_3d(c, self.problem, Path(tmp) / "a.png").stat().st_size, 10000)
+            with Image.open(animate_3d(self.result, Path(tmp) / "a.gif", frames=3, hold=2)) as gif:
+                self.assertGreaterEqual(gif.n_frames, 3)
             page = write_html(c, self.problem, Path(tmp) / "a.html").read_text(encoding="utf-8")
             self.assertIn(f'"h":{round(c.cap.h, 2)}', page)
             self.assertNotIn("__DATA__", page)

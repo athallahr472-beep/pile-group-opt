@@ -8,10 +8,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 from matplotlib import font_manager as fm
-from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.patches import Circle, Polygon, Rectangle
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 
 
 def _configure_fonts() -> str:
@@ -152,9 +152,9 @@ def plot_pareto(result: Result, path) -> Path:
     return _save(fig, path)
 
 
-def length_colors(c: Check) -> dict[float, str]:
-    """One blue for each pile length in the group, darker for longer piles."""
-    values = np.unique(c.lengths)
+def length_colors(*checks: Check) -> dict[float, str]:
+    """One blue for each pile length in the given designs, darker for longer piles."""
+    values = np.unique(np.concatenate([c.lengths for c in checks]))
     steps = [0.72] if len(values) == 1 else np.linspace(0.52, 0.95, len(values))
     return {float(v): matplotlib.colors.to_hex(LOAD(s)) for v, s in zip(values, steps)}
 
@@ -187,38 +187,72 @@ def alternatives(result: Result, k: int = 4) -> list[Check]:
     return [result.front[i] for i in sorted(pick, key=lambda i: F[i, 0])]
 
 
-def animate(result: Result, path, frames: int = 45) -> Path:
-    """Recommended layout and front during the search."""
-    p, H = result.problem, result.history
+def snapshots(result: Result, frames: int = 45) -> list[tuple[int, np.ndarray, Check]]:
+    """Generation, front and recommended design at selected moments of the search, dense at the start."""
+    H = result.history
     idx = np.unique(np.concatenate([[0], np.geomspace(1, len(H), frames).astype(int) - 1]))
-    shots = [(H[i][0], H[i][1], p.check(H[i][2])) for i in idx]
+    return [(H[i][0], H[i][1], result.problem.check(H[i][2])) for i in idx]
+
+
+def front_panel(ax, result: Result, shots):
+    """Return a function that draws the front of one snapshot with axes fixed for all of them."""
+    F = np.concatenate([f for _, f, _ in shots])[:, [0, 2]]
+    marks = [c.objectives[::2] for *_, c in shots] + ([result.grid.objectives[::2]] if result.grid else [])
+    lo = np.minimum(F.min(axis=0), np.min(marks, axis=0))
+    hi = np.maximum(np.percentile(F, 98, axis=0), np.max(marks, axis=0))
+    pad = 0.06 * (hi - lo)
+
+    def draw(g, F, c):
+        ax.clear()
+        if result.grid:
+            ax.plot(result.grid.objectives[0], result.grid.objectives[2], "s", ms=9, color=GREY, mec="white", label="best regular grid")
+        ax.scatter(F[:, 0], F[:, 2], s=24, color=BLUE, alpha=0.55, lw=0, label="optimized layouts")
+        ax.plot(c.objectives[0], c.objectives[2], "*", ms=16, color=ORANGE, mec="white", label="recommended")
+        ax.set(xlabel="concrete volume (m$^3$)", ylabel="peak / mean pile utilization", title=f"generation {g}",
+               xlim=(lo[0] - pad[0], hi[0] + pad[0]), ylim=(lo[1] - pad[1], hi[1] + pad[1]))
+        ax.legend(frameon=False, fontsize=8, loc="upper right")
+        _clean(ax)
+
+    return draw
+
+
+def save_gif(fig, draw, frames: int, path, fps: int = 7, dpi: int = 85) -> Path:
+    """Render the frames and save them with one shared palette, so colours do not flicker."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.set_dpi(dpi)
+    images = []
+    for i in range(frames):
+        draw(i)
+        fig.canvas.draw()
+        images.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()))
+    plt.close(fig)
+    w, h = images[0].size
+    sample = Image.new("RGB", (w, 4 * h + 40))
+    for k in range(4):
+        sample.paste(images[k * (frames - 1) // 3], (0, k * h))
+    sample.paste(ORANGE, (0, 4 * h, w, 4 * h + 40))           # small marks keep their own colour
+    palette = sample.quantize(255, method=Image.Quantize.MEDIANCUT)
+    images = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
+    images[0].save(path, save_all=True, append_images=images[1:], duration=round(1000 / fps), loop=0, optimize=False)
+    return path
+
+
+def animate(result: Result, path, frames: int = 45) -> Path:
+    """Recommended layout in plan and the front during the search."""
+    p, shots = result.problem, snapshots(result, frames)
     half = max(np.abs(c.cap.polygon).max() for *_, c in shots) * 1.08
-    allF = np.concatenate([s[1] for s in shots])
-    hi = np.percentile(allF, 98, axis=0)
-    lo = allF.min(axis=0)
     fig, ax = plt.subplots(1, 2, figsize=(9, 4.3), gridspec_kw={"wspace": 0.28})
+    front = front_panel(ax[1], result, shots)
 
     def draw(i):
         g, F, c = shots[min(i, len(shots) - 1)]
-        for a in ax:
-            a.clear()
+        ax[0].clear()
         draw_plan(ax[0], c.layout.xy, c.D, c.cap.polygon, p.cap.column, c.utilization, keepout=p.settings.keepout, half=half)
         ax[0].set_title(_title(c), fontsize=10)
-        if result.grid:
-            ax[1].plot(result.grid.objectives[0], result.grid.objectives[2], "s", ms=9, color=GREY, mec="white", label="best regular grid")
-        ax[1].scatter(F[:, 0], F[:, 2], s=24, color=BLUE, alpha=0.55, lw=0, label="optimized layouts")
-        ax[1].plot(c.objectives[0], c.objectives[2], "*", ms=16, color=ORANGE, mec="white", label="recommended")
-        pad = 0.06 * (hi - lo)
-        ax[1].set(xlabel="concrete volume (m$^3$)", ylabel="peak / mean pile utilization", title=f"generation {g}",
-                  xlim=(lo[0] - pad[0], hi[0] + pad[0]), ylim=(lo[2] - pad[2], hi[2] + pad[2]))
-        ax[1].legend(frameon=False, fontsize=8, loc="upper right")
-        _clean(ax[1])
+        front(g, F, c)
 
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    FuncAnimation(fig, draw, frames=len(shots) + 12).save(path, writer=PillowWriter(fps=7), dpi=85)
-    plt.close(fig)
-    return path
+    return save_gif(fig, draw, len(shots) + 12, path)
 
 
 def plot_drawing(c: Check, problem, path) -> Path:

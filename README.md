@@ -8,9 +8,9 @@
 
 [Bahasa Indonesia di bawah](#bahasa-indonesia)
 
-![Search for a pile layout beside a blocked area](assets/evolution.gif)
+![3D view of the search for a pile layout beside a blocked area](assets/blocked_area_3d.gif)
 
-*A column beside an existing culvert (hatched). The number on each pile is its load as a percentage of the allowable load.*
+*A column beside an existing culvert (orange, no piles allowed there). Left: the whole foundation at true scale. Middle: the pile cap. Right: the designs found so far.*
 
 ## Quick start
 
@@ -75,7 +75,13 @@ All three examples use the same five service cases (P = 4200 to 5000 kN, moments
 
 ![Plan and elevation with two pile lengths](assets/stepped_lengths_2d.png)
 
+![Search with different pile lengths in 3D](assets/stepped_lengths_3d.gif)
+
 ![The same foundation in 3D](assets/stepped_lengths_3d.png)
+
+![The same search in plan](assets/evolution.gif)
+
+*The same search in plan. The number on each pile is its load as a percentage of the allowable load.*
 
 ![Regular grid and recommended layout beside the blocked area](assets/blocked_area_plan.png)
 
@@ -83,7 +89,7 @@ All three examples use the same five service cases (P = 4200 to 5000 kN, moments
 
 ![Dimensioned plan and elevation](assets/blocked_area_2d.png)
 
-Each run also writes `foundation_3d.html`, a page you can open offline to turn and zoom the foundation.
+Each run also writes `foundation_3d.html`, a page you can open offline to turn and zoom the foundation. Add `--gif` to save the 3D animation of the search.
 
 ![Four different layouts from the front](assets/blocked_area_options.png)
 
@@ -184,7 +190,7 @@ Satuan kN, m, kPa. P positif ke bawah, +Mx membebani tiang di +y, +My membebani 
 
 **Kedalaman tiang bervariasi:** tiap tiang boleh punya panjang sendiri, maksimal tiga macam per grup. Secara bawaan program hanya memakai panjang berbeda kalau menguntungkan. Pakai `--vary-lengths` untuk meminta minimal dua macam panjang, atau atur `length_types`, `length_types_min`, dan `lengths` di file JSON.
 
-**Tebal pile cap dan gambar 3D:** tebal cap dihitung otomatis untuk setiap susunan, yaitu tebal terkecil per 5 cm yang lolos semua cek. Setiap hasil punya gambar 2D (denah dan tampak) dan 3D berukuran, serta halaman `foundation_3d.html` yang bisa diputar di browser tanpa internet.
+**Tebal pile cap dan gambar 3D:** tebal cap dihitung otomatis untuk setiap susunan, yaitu tebal terkecil per 5 cm yang lolos semua cek. Setiap hasil punya gambar 2D (denah dan tampak) dan 3D berukuran, serta halaman `foundation_3d.html` yang bisa diputar di browser tanpa internet. Tambahkan `--gif` untuk menyimpan animasi 3D proses optimasinya.
 
 **Yang dicek:** tekan dan tarik tiang, keruntuhan blok, jarak dan kelangsingan tiang, penurunan dan kemiringan, punching kolom dengan momen, punching tiang, geser satu arah, lentur pile cap, dan area terlarang. Semua batas bisa diubah di file JSON.
 
